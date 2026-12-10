@@ -1,0 +1,440 @@
+10.12.2026 11:36:23 [Notification] Server logger started.
+10.12.2026 11:36:23 [Notification] Game Version: v1.22.7 (Stable)
+10.12.2026 11:36:23 [Notification] C# Framework: .net 10.0.16
+10.12.2026 11:36:23 [Notification] Zstd Version: 1.5.7
+10.12.2026 11:36:23 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1020]
+10.12.2026 11:36:23 [Notification] CPU Cores: 4
+10.12.2026 11:36:23 [Notification] CPU: AMD EPYC 7763 64-Core Processor
+10.12.2026 11:36:23 [Notification] Available RAM: 15983 MB
+10.12.2026 11:36:23 [Event] It begins...
+10.12.2026 11:36:23 [Event] Launching server...
+10.12.2026 11:36:23 [Event] It senses...
+10.12.2026 11:36:23 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+10.12.2026 11:36:23 [Notification] Entering runphase Initialization
+10.12.2026 11:36:23 [Event] Loading configuration...
+10.12.2026 11:36:23 [Notification] Entering runphase Configuration
+10.12.2026 11:36:23 [Notification] serverconfig.json not found, creating new one
+10.12.2026 11:36:24 [Notification] Loading savegame
+10.12.2026 11:36:24 [Notification] Create new save game data. Playstyle: surviveandbuild
+10.12.2026 11:36:24 [Notification] Savegame /tmp/tmp.VxbefkQCwa/data/Saves/default.vcdbs loaded
+10.12.2026 11:36:24 [Notification] World size = 1024000 256 1024000
+10.12.2026 11:36:24 [Notification] Start discovering assets
+10.12.2026 11:36:24 [Notification] Found 2 base assets in category blocktypes
+10.12.2026 11:36:24 [Notification] Found 0 base assets in category itemtypes
+10.12.2026 11:36:24 [Notification] Found 35 base assets in category lang
+10.12.2026 11:36:24 [Notification] Found 0 base assets in category patches
+10.12.2026 11:36:24 [Notification] Found 24 base assets in category config
+10.12.2026 11:36:24 [Notification] Found 0 base assets in category worldproperties
+10.12.2026 11:36:24 [Notification] Found 1 base assets in category sounds
+10.12.2026 11:36:24 [Notification] Found 230 base assets in category shapes
+10.12.2026 11:36:24 [Notification] Found 21 base assets in category textures
+10.12.2026 11:36:24 [Notification] Found 0 base assets in category recipes
+10.12.2026 11:36:24 [Notification] Found 0 base assets in category worldgen
+10.12.2026 11:36:24 [Notification] Found 3 base assets in category entities
+10.12.2026 11:36:24 [Notification] Found 316 base assets in total
+10.12.2026 11:36:24 [Event] Building assets...
+10.12.2026 11:36:24 [Notification] Entering runphase LoadAssets
+10.12.2026 11:36:24 [Notification] Will search the following paths for mods:
+10.12.2026 11:36:24 [Notification]     ~/work/applied-storage/applied-storage/vs/Mods
+10.12.2026 11:36:24 [Notification]     /tmp/tmp.VxbefkQCwa/data/Mods
+10.12.2026 11:36:24 [Notification] Found 5 mods (0 disabled)
+10.12.2026 11:36:24 [Notification] Mods, sorted by dependency: game, appliedstorage, vintagedoctor, creative, survival
+10.12.2026 11:36:24 [Notification] Instantiated 150 mod systems from 5 enabled mods
+10.12.2026 11:36:24 [Notification] External Origins in load order: modorigin@~/work/applied-storage/applied-storage/vs/assets/creative/, modorigin@~/work/applied-storage/applied-storage/vs/assets/survival/, mod@appliedstorage_1.1.0.zip, mod@vintagedoctor_1.13.1.zip
+10.12.2026 11:36:24 [Notification] Found 549 external assets in category blocktypes
+10.12.2026 11:36:24 [Notification] Found 319 external assets in category itemtypes
+10.12.2026 11:36:24 [Notification] Found 2 external assets in category lang
+10.12.2026 11:36:24 [Notification] Found 10 external assets in category patches
+10.12.2026 11:36:24 [Notification] Found 129 external assets in category config
+10.12.2026 11:36:24 [Notification] Found 25 external assets in category worldproperties
+10.12.2026 11:36:24 [Notification] Found 1 external assets in category sounds
+10.12.2026 11:36:24 [Notification] Found 6132 external assets in category shapes
+10.12.2026 11:36:24 [Notification] Found 55 external assets in category textures
+10.12.2026 11:36:24 [Notification] Found 420 external assets in category recipes
+10.12.2026 11:36:24 [Notification] Found 1455 external assets in category worldgen
+10.12.2026 11:36:24 [Notification] Found 74 external assets in category entities
+10.12.2026 11:36:24 [Notification] Found 0 external assets in category compatibility
+10.12.2026 11:36:24 [Notification] Reloaded lang file with mod assets
+10.12.2026 11:36:24 [Notification] Compatibility lib: 0 assets added, 0 assets replaced.
+10.12.2026 11:36:25 [Notification] JsonPatch Loader: 14 patches total, successfully applied 14 patches, unmet conditions on 23 patches, no errors
+10.12.2026 11:36:25 [Event] It remembers...
+10.12.2026 11:36:28 [Notification] Loaded 4478 unique items
+10.12.2026 11:36:28 [Event] All that came before...
+10.12.2026 11:36:32 [Notification] Loaded 14358 unique blocks
+10.12.2026 11:36:32 [Notification] Loaded 820 unique entitiess
+10.12.2026 11:36:32 [Notification] BlockLoader: Entities, Blocks and Items loaded
+10.12.2026 11:36:32 [Event] Remapping blocks and items...
+10.12.2026 11:36:32 [Event] 15 cooking recipes loaded
+10.12.2026 11:36:32 [Event] Taste and smell...
+10.12.2026 11:36:32 [Event] 9 metal alloys loaded
+10.12.2026 11:36:32 [Event] Glimmers in the soil...
+10.12.2026 11:36:34 [Event] 1171 grid recipes loaded from 269 files
+10.12.2026 11:36:34 [Event] Grand inventions...
+10.12.2026 11:36:34 [Event] 44 smithing recipes loaded from 43 files
+10.12.2026 11:36:34 [Event] Burning sparks...
+10.12.2026 11:36:34 [Event] 31 clay forming recipes loaded from 31 files
+10.12.2026 11:36:34 [Event] Molded forms...
+10.12.2026 11:36:34 [Event] 12 knapping recipes loaded from 12 files
+10.12.2026 11:36:34 [Event] Simple tools...
+10.12.2026 11:36:34 [Event] 90 barrel recipe recipes loaded from 41 files
+10.12.2026 11:36:34 [Notification] Tags registry was locked.
+10.12.2026 11:36:34 [Notification] Entering runphase AssetsFinalize
+10.12.2026 11:36:34 [Event] Server assets loaded, parsed, registered and finalized
+10.12.2026 11:36:34 [Event] Initialising systems...
+10.12.2026 11:36:34 [Notification] Entering runphase LoadGamePre
+10.12.2026 11:36:34 [Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+10.12.2026 11:36:34 [Notification] [appliedstorage] Channel mode: Default
+10.12.2026 11:36:34 [Notification] [appliedstorage] SelfTestOnStart is on: the self-test will run once the world is loaded.
+10.12.2026 11:36:34 [Notification] Started 127 systems on Server:
+10.12.2026 11:36:34 [Notification]     Mod 'VSEssentials.dll' (game):
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.Core
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenTerra
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenSnowLayer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.EntityPartitioning
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ErrorReporter
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+10.12.2026 11:36:34 [Notification]         FluffyClouds.FluffyCloudsModSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+10.12.2026 11:36:34 [Notification]         Vintagestory.Essentials.PathfindSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.Essentials.PathFindDebug
+10.12.2026 11:36:34 [Notification]         Vintagestory.Essentials.PathfindingAsync
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.JsonExport
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenMaps
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenRockStrataNew
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenHotSprings
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenCreatures
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.AiRuntimeConfig
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemEmotes
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.LeafBlockDecay
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.POIRegistry
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.RoomRegistry
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.WeatherSystemServer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.WorldMapManager
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenDeposits
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.LoadColorMaps
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenCaves
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenStructures
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.WgenCommands
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenBlockLayers
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenPonds
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ClothManager
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenRivulets
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenLightSurvival
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+10.12.2026 11:36:34 [Notification]     Mod 'VSSurvivalMod.dll' (survival):
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.Systems.StoryLockableDoor
+10.12.2026 11:36:34 [Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.UpgradeTasks
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.NpcControl
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.MyceliumSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.FishingSupportModSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemGliding
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.Timeswitch
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemAuction
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.Core
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.CharacterSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.CustomSpawnConditions
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.VariablesModSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModsystemElevator
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ActivityModSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ActivityEditorSystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemFarming
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemTutorial
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemNightVision
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.TobiasTeleporter
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModJournal
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModLootRandomizer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemRifts
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSleeping
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.TeleporterManager
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModTemperature
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.SystemTemporalStability
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemWearableStats
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemEditableBook
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenDungeons
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.GenStoryStructures
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.WgenCommandsExt
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenDevastationLayer
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.RecipeLoader
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemOreMap
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemSnowballs
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.HumanoidOutfits
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+10.12.2026 11:36:34 [Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+10.12.2026 11:36:34 [Notification]     Mod 'VSCreativeMod.dll' (creative):
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.Core
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+10.12.2026 11:36:34 [Notification]         Vintagestory.ServerMods.GenLightCreative
+10.12.2026 11:36:34 [Notification]     Mod 'vintagedoctor_1.13.1.zip' (vintagedoctor):
+10.12.2026 11:36:34 [Notification]         VintageDoctor.VintageDoctorSystem
+10.12.2026 11:36:34 [Notification]     Mod 'appliedstorage_1.1.0.zip' (appliedstorage):
+10.12.2026 11:36:34 [Notification]         AppliedStorage.AppliedStorageModSystem
+10.12.2026 11:36:34 [Event] 26 traits loaded from 1 files
+10.12.2026 11:36:34 [Event] 6 classes loaded from 1 files
+10.12.2026 11:36:37 [Notification] Server map set
+10.12.2026 11:36:37 [Event] A world unbroken...
+10.12.2026 11:36:37 [Notification] Entering runphase GameReady
+10.12.2026 11:36:37 [Notification] Entering runphase WorldReady
+10.12.2026 11:36:37 [Event] The center unfolding...
+10.12.2026 11:36:37 [Event] Starting world generators...
+10.12.2026 11:36:41 [Notification] Reloaded 35 tree generators
+10.12.2026 11:36:41 [Event] Loading 7x7x8 spawn chunks...
+10.12.2026 11:36:41 [Event] 0% (49 in queue)
+10.12.2026 11:36:41 [Event] The carved mountains...
+10.12.2026 11:36:44 [Event] 0% (49 in queue)
+10.12.2026 11:36:44 [Event] The rolling hills...
+10.12.2026 11:36:46 [Event] 0% (81 in queue)
+10.12.2026 11:36:46 [Event] The sheer cliffs...
+10.12.2026 11:36:47 [Event] 0% (116 in queue)
+10.12.2026 11:36:47 [Event] The endless plains...
+10.12.2026 11:36:49 [Event] 0% (149 in queue)
+10.12.2026 11:36:49 [Event] The winter snows...
+10.12.2026 11:36:51 [Event] 0% (170 in queue)
+10.12.2026 11:36:51 [Event] And scorching deserts...
+10.12.2026 11:36:52 [Event] 0% (177 in queue)
+10.12.2026 11:36:52 [Event] Spring waters...
+10.12.2026 11:36:52 [Event] Begin game ticking...
+10.12.2026 11:36:52 [Event] ... it calls to you
+10.12.2026 11:36:52 [Notification] Entering runphase RunGame
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS controller is a network device (controller role)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS controller block entity is BlockEntityController
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-north is a drive
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal-north is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS craftingterminal-north is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-north turns to face the player
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-east is a drive
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal-east is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS craftingterminal-east is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-east turns to face the player
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-south is a drive
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal-south is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS craftingterminal-south is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-south turns to face the player
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-west is a drive
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal-west is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS craftingterminal-west is a terminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-west turns to face the player
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive-north block entity is BlockEntityDrive
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal-north block entity is BlockEntityTerminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS craftingterminal-north block entity is BlockEntityCraftingTerminal
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS all 64 normal cable variants are BlockCable
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS normal cable code with arms
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS normal cable dense flag
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS all 64 dense cable variants are BlockCable
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS dense cable code with arms
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS dense cable dense flag
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS all 64 smart normal cable variants are BlockCable
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS every smart normal cable variant has the SmartCable block entity
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart normal cable dense flag
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart normal cable code with arms
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart normal cable lists all 8 strand textures
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart normal light shape has every strand element (48)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS all 64 smart dense cable variants are BlockCable
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS every smart dense cable variant has the SmartCable block entity
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart dense cable dense flag
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart dense cable code with arms
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart dense cable lists all 8 strand textures
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart dense light shape has every strand element (48)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecell-1k is a 1k cell
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecomponent-1k registered
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecell-4k is a 4k cell
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecomponent-4k registered
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecell-16k is a 16k cell
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecomponent-16k registered
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecell-64k is a 64k cell
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS storagecomponent-64k registered
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS cellhousing registered
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS logicprocessor registered
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS grid recipes for the mod loaded (at least 16)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes smartcable-normal-none
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes smartcable-dense-none
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes controller
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes drive-north
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes terminal-north
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes craftingterminal-north
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes cable-normal-none
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes cable-dense-none
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes storagecell-1k
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes storagecell-64k
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes storagecomponent-1k
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes cellhousing
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a recipe makes logicprocessor
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] INFO 19 of 19 mod recipes have a resolved output stack
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-online' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-nochannel' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-nonetwork' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-channels' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-channelmode' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:status-online' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:status-offline' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:status-nonetwork' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:status-nocells' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:dialog-search' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:dialog-sort-name' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:dialog-sort-count' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:dialog-clear' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:slot-deposit' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:slot-cells' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cell-bytes' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cell-types' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cell-items' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cable-channels' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cable-channels-nolimit' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:blockhelp-open' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:handbook-guide-text' translated
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS vanilla clear quartz exists for tests
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS empty 1k cell reads as empty
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS 1k cell holds 8128 of one item ((1024 - 8) bytes x 8)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS 1k cell is then full
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS full cell has no room for a second kind
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS cell contents survive write/read
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS extract takes 128
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS after taking 128 there is room for 64 of a second kind
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS ItemStorageCell.HasContents sees a filled cell
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a filled cell can't be stored in the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS an empty cell can be stored in the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a cell takes 63 kinds of items
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS the 64th kind is refused
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS 64k cell bytes: 63 kinds x 512 + 8 items
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS 63 kinds survive write/read
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS different attributes make a different kind
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS temperature does not make a different kind
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS spoilage state does not make a different kind
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS merging averages spoilage by count (10 x 1 + 0 x 3) / 4 = 2.5
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS count 999 shows as 999
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS count 12345 shows as 12.3k
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS count 2500000 shows as 2.5M
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS default channel mode
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS channel mode x3 (any case)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS channel mode None = no limits
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart cable: 0 channels light nothing
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart cable: 3 channels light 3 strands
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS smart cable: 8 channels light all 8
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS dense smart cable: 1 channel lights 1 strand
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS dense smart cable: 9 channels light 3 strands
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS dense smart cable: 32 channels light all 8
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS X2 mode: 8 channels on a smart cable light 4
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lit strands only on connected arms
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS no arms, no strands
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] INFO Channel mode on this server: Default
+10.12.2026 11:36:52 [Notification] Starting server threads
+10.12.2026 11:36:52 [Event] Dedicated Server now running on Port 42420 and all ips!
+10.12.2026 11:36:52 [Event] Return again.
+10.12.2026 11:36:52 [Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS cable between two devices connects east-west
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS dense cable connects east-west
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS lonely cable has no arms
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS placing a cable next to another connects both
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS cable with neighbours west, east and up
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS the cable above connects down
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS network found from the controller
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS network has all 9 blocks
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS network has 1 controller, 1 drive, 2 terminals
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS all 3 devices have a channel
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS same network object from the far cable
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive block entity
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal block entity
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS crafting terminal block entity
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS controller block entity
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive hears it is online
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS controller counts 3 channels
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal with no cells: online, nothing stored
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS nothing can be stored without cells
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive slot refuses non-cells
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS drive slot takes cells
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS network stores 100 quartz
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS network spreads 20000 flint over two cells
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS contents list 2 kinds, merged across cells
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS stats count 2 cells, 5k bytes
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS extract 30 quartz
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS extract 15000 flint from two cells
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS terminal snapshot shows 2 kinds
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS snapshot survives the network packet
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS fingerprint changes when contents change
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS store slot empties into the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS shift-click goes to the store slot
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS a filled cell is not shift-clicked into the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS crafting grid refills emptied slots from the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS clear grid puts everything back
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS crafting output is empty with an empty grid
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS crafting output slot refuses items
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] INFO Recipe matching in the crafting terminal needs a real player (GridRecipe.Matches); check it in game.
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS taking a cell out removes its items from the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS the cell keeps its items
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS putting it back restores them
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS removing the dense cable splits the network
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS without a controller 3 devices still work (ad-hoc)
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS controller now sees no devices
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS breaking a crafting terminal doesn't drop the result preview
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS 9 drives behind one normal cable: 8 get a channel
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS the drive farthest away is the one left out
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS with dense cables all 9 get a channel
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS X2 mode: a normal cable carries 16
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS Infinite mode: everything online
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS no controller and 9 devices: nothing works
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS no controller and 8 devices: all work
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS no controller, X2 mode: 9 devices work
+10.12.2026 11:36:52 [Notification] [appliedstorage] [selftest] PASS 33 drives on one controller side: 32 get a channel
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS placed smart cables have their block entity
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS smart cable next to the controller carries all 3 channels
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS next smart cable carries 2
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS last smart cable carries 1
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS smart cable keeps its block entity when its arms change
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS adding a drive raises the counts
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS the exchanged cable still reports
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS without a controller every smart cable shows all 4 channels
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS dense smart cable carrying 9 channels lights 3 strands
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] PASS Infinite mode: smart cable still counts channels, no limit shown
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] INFO Smart cable lights are drawn on the client (OnTesselation); check how they look in game.
+10.12.2026 11:36:53 [Notification] [appliedstorage] [selftest] DONE 182 passed, 0 failed (game 1.22.7)
+10.12.2026 11:36:57 [Notification] [vintagedoctor] Check-up after start-up: nothing wrong (19 ms to read the logs and folders).
+10.12.2026 11:37:02 [Warning] Server overloaded. A tick took 651ms to complete.

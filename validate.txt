@@ -1,0 +1,51 @@
+
+OK  assets/appliedstorage/itemtypes/logicprocessor.json: 1 variants expand
+OK  assets/appliedstorage/itemtypes/storagecell.json: 4 variants expand
+OK  assets/appliedstorage/itemtypes/storagecomponent.json: 4 variants expand
+OK  assets/appliedstorage/itemtypes/cellhousing.json: 1 variants expand
+OK  assets/appliedstorage/blocktypes/smartcable-normal.json: 64 variants expand
+OK  assets/appliedstorage/blocktypes/drive.json: 4 variants expand
+OK  assets/appliedstorage/blocktypes/smartcable-dense.json: 64 variants expand
+OK  assets/appliedstorage/blocktypes/terminal.json: 4 variants expand
+OK  assets/appliedstorage/blocktypes/craftingterminal.json: 4 variants expand
+OK  assets/appliedstorage/blocktypes/cable-normal.json: 64 variants expand
+OK  assets/appliedstorage/blocktypes/cable-dense.json: 64 variants expand
+OK  assets/appliedstorage/blocktypes/controller.json: 1 variants expand
+OK  22 lang keys used in C# are translated
+OK  assets/appliedstorage/itemtypes/logicprocessor.json: handbook extraSections keys translated
+OK  assets/appliedstorage/itemtypes/storagecell.json: handbook extraSections keys translated
+OK  assets/appliedstorage/itemtypes/storagecomponent.json: handbook extraSections keys translated
+OK  assets/appliedstorage/itemtypes/cellhousing.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/smartcable-normal.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/drive.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/smartcable-dense.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/terminal.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/craftingterminal.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/cable-normal.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/cable-dense.json: handbook extraSections keys translated
+OK  assets/appliedstorage/blocktypes/controller.json: handbook extraSections keys translated
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[0]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[0]: game:ingot-copper -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[0]: game:ingot-gold -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[1]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[1]: game:ingot-copper -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[2]: game:ingot-gold -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[3]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[4]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[5]: game:ingot-gold -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[6]: game:ingot-iron -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[6]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[7]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[7]: game:ingot-copper -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[8]: game:ingot-gold -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[9]: game:ingot-silver -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[10]: game:ingot-steel -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[11]: game:ingot-iron -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[11]: game:clearquartz -> vanilla 'clearquartz' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[12]: game:ingot-iron -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[13]: game:ingot-iron -> vanilla 'ingot' exists
+OK  assets/appliedstorage/recipes/grid/appliedstorage.json[14]: game:ingot-copper -> vanilla 'ingot' exists
+OK  vanilla uses handbook extraSections too (18 files, e.g. assets/survival/itemtypes/resource/charcoal.json)
+::warning::assets/appliedstorage/recipes/grid/appliedstorage.json[13]: game:glass-plain: no vanilla file named 'glass' (may exist under another file name)
+
+24 JSON files checked: 0 errors, 1 warnings

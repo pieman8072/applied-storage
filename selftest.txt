@@ -1,0 +1,187 @@
+PASS controller is a network device (controller role)
+PASS controller block entity is BlockEntityController
+PASS drive-north is a drive
+PASS terminal-north is a terminal
+PASS craftingterminal-north is a terminal
+PASS drive-north turns to face the player
+PASS drive-east is a drive
+PASS terminal-east is a terminal
+PASS craftingterminal-east is a terminal
+PASS drive-east turns to face the player
+PASS drive-south is a drive
+PASS terminal-south is a terminal
+PASS craftingterminal-south is a terminal
+PASS drive-south turns to face the player
+PASS drive-west is a drive
+PASS terminal-west is a terminal
+PASS craftingterminal-west is a terminal
+PASS drive-west turns to face the player
+PASS drive-north block entity is BlockEntityDrive
+PASS terminal-north block entity is BlockEntityTerminal
+PASS craftingterminal-north block entity is BlockEntityCraftingTerminal
+PASS all 64 normal cable variants are BlockCable
+PASS normal cable code with arms
+PASS normal cable dense flag
+PASS all 64 dense cable variants are BlockCable
+PASS dense cable code with arms
+PASS dense cable dense flag
+PASS all 64 smart normal cable variants are BlockCable
+PASS every smart normal cable variant has the SmartCable block entity
+PASS smart normal cable dense flag
+PASS smart normal cable code with arms
+PASS smart normal cable lists all 8 strand textures
+PASS smart normal light shape has every strand element (48)
+PASS all 64 smart dense cable variants are BlockCable
+PASS every smart dense cable variant has the SmartCable block entity
+PASS smart dense cable dense flag
+PASS smart dense cable code with arms
+PASS smart dense cable lists all 8 strand textures
+PASS smart dense light shape has every strand element (48)
+PASS storagecell-1k is a 1k cell
+PASS storagecomponent-1k registered
+PASS storagecell-4k is a 4k cell
+PASS storagecomponent-4k registered
+PASS storagecell-16k is a 16k cell
+PASS storagecomponent-16k registered
+PASS storagecell-64k is a 64k cell
+PASS storagecomponent-64k registered
+PASS cellhousing registered
+PASS logicprocessor registered
+PASS grid recipes for the mod loaded (at least 16)
+PASS a recipe makes smartcable-normal-none
+PASS a recipe makes smartcable-dense-none
+PASS a recipe makes controller
+PASS a recipe makes drive-north
+PASS a recipe makes terminal-north
+PASS a recipe makes craftingterminal-north
+PASS a recipe makes cable-normal-none
+PASS a recipe makes cable-dense-none
+PASS a recipe makes storagecell-1k
+PASS a recipe makes storagecell-64k
+PASS a recipe makes storagecomponent-1k
+PASS a recipe makes cellhousing
+PASS a recipe makes logicprocessor
+INFO 19 of 19 mod recipes have a resolved output stack
+PASS lang 'appliedstorage:info-online' translated
+PASS lang 'appliedstorage:info-nochannel' translated
+PASS lang 'appliedstorage:info-nonetwork' translated
+PASS lang 'appliedstorage:info-channels' translated
+PASS lang 'appliedstorage:info-channelmode' translated
+PASS lang 'appliedstorage:status-online' translated
+PASS lang 'appliedstorage:status-offline' translated
+PASS lang 'appliedstorage:status-nonetwork' translated
+PASS lang 'appliedstorage:status-nocells' translated
+PASS lang 'appliedstorage:dialog-search' translated
+PASS lang 'appliedstorage:dialog-sort-name' translated
+PASS lang 'appliedstorage:dialog-sort-count' translated
+PASS lang 'appliedstorage:dialog-clear' translated
+PASS lang 'appliedstorage:slot-deposit' translated
+PASS lang 'appliedstorage:slot-cells' translated
+PASS lang 'appliedstorage:info-cell-bytes' translated
+PASS lang 'appliedstorage:info-cell-types' translated
+PASS lang 'appliedstorage:info-cell-items' translated
+PASS lang 'appliedstorage:info-cable-channels' translated
+PASS lang 'appliedstorage:info-cable-channels-nolimit' translated
+PASS lang 'appliedstorage:blockhelp-open' translated
+PASS lang 'appliedstorage:handbook-guide-text' translated
+PASS vanilla clear quartz exists for tests
+PASS empty 1k cell reads as empty
+PASS 1k cell holds 8128 of one item ((1024 - 8) bytes x 8)
+PASS 1k cell is then full
+PASS full cell has no room for a second kind
+PASS cell contents survive write/read
+PASS extract takes 128
+PASS after taking 128 there is room for 64 of a second kind
+PASS ItemStorageCell.HasContents sees a filled cell
+PASS a filled cell can't be stored in the network
+PASS an empty cell can be stored in the network
+PASS a cell takes 63 kinds of items
+PASS the 64th kind is refused
+PASS 64k cell bytes: 63 kinds x 512 + 8 items
+PASS 63 kinds survive write/read
+PASS different attributes make a different kind
+PASS temperature does not make a different kind
+PASS spoilage state does not make a different kind
+PASS merging averages spoilage by count (10 x 1 + 0 x 3) / 4 = 2.5
+PASS count 999 shows as 999
+PASS count 12345 shows as 12.3k
+PASS count 2500000 shows as 2.5M
+PASS default channel mode
+PASS channel mode x3 (any case)
+PASS channel mode None = no limits
+PASS smart cable: 0 channels light nothing
+PASS smart cable: 3 channels light 3 strands
+PASS smart cable: 8 channels light all 8
+PASS dense smart cable: 1 channel lights 1 strand
+PASS dense smart cable: 9 channels light 3 strands
+PASS dense smart cable: 32 channels light all 8
+PASS X2 mode: 8 channels on a smart cable light 4
+PASS lit strands only on connected arms
+PASS no arms, no strands
+INFO Channel mode on this server: Default
+PASS cable between two devices connects east-west
+PASS dense cable connects east-west
+PASS lonely cable has no arms
+PASS placing a cable next to another connects both
+PASS cable with neighbours west, east and up
+PASS the cable above connects down
+PASS network found from the controller
+PASS network has all 9 blocks
+PASS network has 1 controller, 1 drive, 2 terminals
+PASS all 3 devices have a channel
+PASS same network object from the far cable
+PASS drive block entity
+PASS terminal block entity
+PASS crafting terminal block entity
+PASS controller block entity
+PASS drive hears it is online
+PASS controller counts 3 channels
+PASS terminal with no cells: online, nothing stored
+PASS nothing can be stored without cells
+PASS drive slot refuses non-cells
+PASS drive slot takes cells
+PASS network stores 100 quartz
+PASS network spreads 20000 flint over two cells
+PASS contents list 2 kinds, merged across cells
+PASS stats count 2 cells, 5k bytes
+PASS extract 30 quartz
+PASS extract 15000 flint from two cells
+PASS terminal snapshot shows 2 kinds
+PASS snapshot survives the network packet
+PASS fingerprint changes when contents change
+PASS store slot empties into the network
+PASS shift-click goes to the store slot
+PASS a filled cell is not shift-clicked into the network
+PASS crafting grid refills emptied slots from the network
+PASS clear grid puts everything back
+PASS crafting output is empty with an empty grid
+PASS crafting output slot refuses items
+INFO Recipe matching in the crafting terminal needs a real player (GridRecipe.Matches); check it in game.
+PASS taking a cell out removes its items from the network
+PASS the cell keeps its items
+PASS putting it back restores them
+PASS removing the dense cable splits the network
+PASS without a controller 3 devices still work (ad-hoc)
+PASS controller now sees no devices
+PASS breaking a crafting terminal doesn't drop the result preview
+PASS 9 drives behind one normal cable: 8 get a channel
+PASS the drive farthest away is the one left out
+PASS with dense cables all 9 get a channel
+PASS X2 mode: a normal cable carries 16
+PASS Infinite mode: everything online
+PASS no controller and 9 devices: nothing works
+PASS no controller and 8 devices: all work
+PASS no controller, X2 mode: 9 devices work
+PASS 33 drives on one controller side: 32 get a channel
+PASS placed smart cables have their block entity
+PASS smart cable next to the controller carries all 3 channels
+PASS next smart cable carries 2
+PASS last smart cable carries 1
+PASS smart cable keeps its block entity when its arms change
+PASS adding a drive raises the counts
+PASS the exchanged cable still reports
+PASS without a controller every smart cable shows all 4 channels
+PASS dense smart cable carrying 9 channels lights 3 strands
+PASS Infinite mode: smart cable still counts channels, no limit shown
+INFO Smart cable lights are drawn on the client (OnTesselation); check how they look in game.
+DONE 182 passed, 0 failed (game 1.22.7)

@@ -1,0 +1,1 @@
+modinfo.json=1.1.0  csproj=1.1.0  CHANGELOG top=1.1.0
