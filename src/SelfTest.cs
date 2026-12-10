@@ -86,7 +86,10 @@ namespace AppliedStorage
                     smart.All(b => b.EntityClass != null && World.ClassRegistry.GetBlockEntity(b.EntityClass) == typeof(BlockEntitySmartCable)), "missing");
                 Check($"smart {kind} cable dense flag", (GetBlock($"smartcable-{kind}-none") as BlockCable)?.Dense == (kind == "dense"), "wrong");
                 Check($"smart {kind} cable code with arms", (GetBlock($"smartcable-{kind}-none") as BlockCable)?.CodeWithConn("ew")?.Path == $"smartcable-{kind}-ew", "wrong");
-                Check($"smart {kind} cable has all 8 strand textures", Enumerable.Range(0, 8).All(i => GetBlock($"smartcable-{kind}-ew")?.Textures?.ContainsKey("s" + i) == true), "missing");
+                // the server drops block textures, so read the blocktype file the client builds them from
+                var bt = sapi.Assets.TryGet(new AssetLocation(M, $"blocktypes/smartcable-{kind}.json"))?.ToObject<Newtonsoft.Json.Linq.JObject>();
+                var tex = bt?["textures"] as Newtonsoft.Json.Linq.JObject;
+                Check($"smart {kind} cable lists all 8 strand textures", tex != null && Enumerable.Range(0, 8).All(i => tex["s" + i] != null), tex == null ? "no textures" : "missing");
                 Shape lights = Shape.TryGet(sapi, new AssetLocation(M, $"shapes/block/smartcable-lights-{kind}.json"));
                 var names = new HashSet<string>(lights?.Elements?.Select(e => e.Name) ?? Enumerable.Empty<string>());
                 string[] want = BlockEntitySmartCable.LitElements("neswud", 8);
