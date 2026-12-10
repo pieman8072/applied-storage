@@ -73,6 +73,8 @@ namespace AppliedStorage
             {
                 int n = World.Blocks.Count(b => b?.Code != null && b.Code.Domain == M && b.Code.Path.StartsWith($"cable-{kind}-") && b is BlockCable);
                 Check($"all 64 {kind} cable variants are BlockCable", n == 64, $"{n}");
+                var plain = GetBlock($"cable-{kind}-none") as BlockCable;
+                Check($"{kind} cable code with arms", plain?.CodeWithConn("nsu")?.Path == $"cable-{kind}-nsu" && World.GetBlock(plain.CodeWithConn("nsu")) is BlockCable, plain?.CodeWithConn("nsu")?.Path ?? "missing");
                 Check($"{kind} cable dense flag", (GetBlock($"cable-{kind}-none") as BlockCable)?.Dense == (kind == "dense"), "wrong");
             }
 

@@ -69,9 +69,19 @@ namespace AppliedStorage
             return sb.Length == 0 ? "none" : sb.ToString();
         }
 
+        /// <summary>
+        /// The code of this cable kind with another connection state. Built by hand: the base code "cable-normal" has
+        /// a hyphen of its own, which <c>CodeWithVariant</c> miscounts.
+        /// </summary>
+        public AssetLocation CodeWithConn(string conn)
+        {
+            string path = Code.Path;
+            return new AssetLocation(Code.Domain, path.Substring(0, path.LastIndexOf('-') + 1) + conn);
+        }
+
         public Block VariantFor(IWorldAccessor world, BlockPos pos)
         {
-            return world.GetBlock(CodeWithVariant("conn", ConnCode(world.BlockAccessor, pos))) ?? this;
+            return world.GetBlock(CodeWithConn(ConnCode(world.BlockAccessor, pos))) ?? this;
         }
 
         /// <summary>Swaps the block for the variant matching its neighbours; returns true if it changed.</summary>
@@ -115,7 +125,7 @@ namespace AppliedStorage
 
         public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos)
         {
-            Block plain = world.GetBlock(CodeWithVariant("conn", "none"));
+            Block plain = world.GetBlock(CodeWithConn("none"));
             return new ItemStack(plain ?? this);
         }
     }
