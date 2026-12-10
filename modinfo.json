@@ -1,0 +1,15 @@
+{
+  "type": "code",
+  "modid": "appliedstorage",
+  "name": "Applied Storage",
+  "description": "A digital item storage network inspired by Applied Energistics 2: drives, cells, terminals and channels.",
+  "version": "1.0.0",
+  "authors": [
+    "pieman8072"
+  ],
+  "side": "Universal",
+  "website": "https://github.com/pieman8072/applied-storage",
+  "dependencies": {
+    "game": "1.22.0"
+  }
+}

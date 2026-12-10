@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to Applied Storage. Format: [Keep a Changelog](https://keepachangelog.com/).
+
+## [1.0.0] - 2026-12-10
+
+### Added
+- **A digital storage network, inspired by Applied Energistics 2.** Connect an ME controller, drives and terminals with ME cables and every item in the network's storage cells shows up in every terminal.
+- **Storage cells: 1k, 4k, 16k and 64k.** Each cell holds up to 63 kinds of items. Every 8 items use a byte and every kind of item uses a few bytes too, like in AE2. Cells keep their contents when taken out of a drive, and show what they hold when you hover over them.
+- **ME drive.** Holds up to 10 storage cells.
+- **ME terminal.** Search (type `@modname` to search by mod), sort by amount or name, click to take a stack, right-click for half, shift-click to put a stack in your inventory. Click with an item on the cursor to store it (right-click stores one), or shift-click items from your inventory into the network.
+- **ME crafting terminal.** A terminal with a 3x3 crafting grid. After each craft the grid refills itself from the network; shift-click the result to craft as many as fit. "Clear grid" puts the grid back into the network.
+- **Channels, like AE2.** Drives and terminals each need a channel: an ME cable carries 8, a dense cable 32, each side of a controller sends out 32, and a network without a controller can run at most 8 devices. Look at a controller to see how many channels are in use. Servers can change this in `ModConfig/appliedstorage.json`: `ChannelMode` = `Default`, `X2`, `X3`, `X4` or `Infinite`.
+- **No power needed (yet).** The network runs as soon as it is built.
+- Recipes for everything, from clear quartz, copper, gold, silver, iron and steel. All blocks and items are in the creative menu's Applied Storage tab, and the handbook has a guide.

@@ -1,0 +1,87 @@
+{
+  "code": "cellhousing",
+  "maxstacksize": 16,
+  "shape": {
+    "base": "appliedstorage:item/cellhousing"
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "appliedstorage": [
+      "*"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "extraSections": [
+        {
+          "title": "appliedstorage:handbook-guide-title",
+          "text": "appliedstorage:handbook-guide-text"
+        }
+      ]
+    }
+  },
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "rotation": {
+      "x": -22,
+      "y": -45,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.3,
+      "z": 0.5
+    },
+    "scale": 2.4
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 2.5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.75,
+      "y": -0.2,
+      "z": -0.6
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0.2,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": -30,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 2.2
+  }
+}

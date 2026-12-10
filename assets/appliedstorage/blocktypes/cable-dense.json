@@ -1,0 +1,732 @@
+{
+  "code": "cable-dense",
+  "class": "appliedstorage.Cable",
+  "variantgroups": [
+    {
+      "code": "conn",
+      "states": [
+        "none",
+        "neswud",
+        "neswu",
+        "neswd",
+        "nesw",
+        "nesud",
+        "nesu",
+        "nesd",
+        "nes",
+        "newud",
+        "newu",
+        "newd",
+        "new",
+        "neud",
+        "neu",
+        "ned",
+        "ne",
+        "nswud",
+        "nswu",
+        "nswd",
+        "nsw",
+        "nsud",
+        "nsu",
+        "nsd",
+        "ns",
+        "nwud",
+        "nwu",
+        "nwd",
+        "nw",
+        "nud",
+        "nu",
+        "nd",
+        "n",
+        "eswud",
+        "eswu",
+        "eswd",
+        "esw",
+        "esud",
+        "esu",
+        "esd",
+        "es",
+        "ewud",
+        "ewu",
+        "ewd",
+        "ew",
+        "eud",
+        "eu",
+        "ed",
+        "e",
+        "swud",
+        "swu",
+        "swd",
+        "sw",
+        "sud",
+        "su",
+        "sd",
+        "s",
+        "wud",
+        "wu",
+        "wd",
+        "w",
+        "ud",
+        "u",
+        "d"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "*-none": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core"
+      ]
+    },
+    "*-neswud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-neswu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "W",
+        "U"
+      ]
+    },
+    "*-neswd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "W",
+        "D"
+      ]
+    },
+    "*-nesw": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "W"
+      ]
+    },
+    "*-nesud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "U",
+        "D"
+      ]
+    },
+    "*-nesu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "U"
+      ]
+    },
+    "*-nesd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S",
+        "D"
+      ]
+    },
+    "*-nes": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "S"
+      ]
+    },
+    "*-newud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-newu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "W",
+        "U"
+      ]
+    },
+    "*-newd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "W",
+        "D"
+      ]
+    },
+    "*-new": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "W"
+      ]
+    },
+    "*-neud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "U",
+        "D"
+      ]
+    },
+    "*-neu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "U"
+      ]
+    },
+    "*-ned": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E",
+        "D"
+      ]
+    },
+    "*-ne": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "E"
+      ]
+    },
+    "*-nswud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-nswu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "W",
+        "U"
+      ]
+    },
+    "*-nswd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "W",
+        "D"
+      ]
+    },
+    "*-nsw": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "W"
+      ]
+    },
+    "*-nsud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "U",
+        "D"
+      ]
+    },
+    "*-nsu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "U"
+      ]
+    },
+    "*-nsd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S",
+        "D"
+      ]
+    },
+    "*-ns": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "S"
+      ]
+    },
+    "*-nwud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-nwu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "W",
+        "U"
+      ]
+    },
+    "*-nwd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "W",
+        "D"
+      ]
+    },
+    "*-nw": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "W"
+      ]
+    },
+    "*-nud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "U",
+        "D"
+      ]
+    },
+    "*-nu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "U"
+      ]
+    },
+    "*-nd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N",
+        "D"
+      ]
+    },
+    "*-n": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "N"
+      ]
+    },
+    "*-eswud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-eswu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "W",
+        "U"
+      ]
+    },
+    "*-eswd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "W",
+        "D"
+      ]
+    },
+    "*-esw": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "W"
+      ]
+    },
+    "*-esud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "U",
+        "D"
+      ]
+    },
+    "*-esu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "U"
+      ]
+    },
+    "*-esd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S",
+        "D"
+      ]
+    },
+    "*-es": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "S"
+      ]
+    },
+    "*-ewud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-ewu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "W",
+        "U"
+      ]
+    },
+    "*-ewd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "W",
+        "D"
+      ]
+    },
+    "*-ew": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "W"
+      ]
+    },
+    "*-eud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "U",
+        "D"
+      ]
+    },
+    "*-eu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "U"
+      ]
+    },
+    "*-ed": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E",
+        "D"
+      ]
+    },
+    "*-e": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "E"
+      ]
+    },
+    "*-swud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-swu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "W",
+        "U"
+      ]
+    },
+    "*-swd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "W",
+        "D"
+      ]
+    },
+    "*-sw": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "W"
+      ]
+    },
+    "*-sud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "U",
+        "D"
+      ]
+    },
+    "*-su": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "U"
+      ]
+    },
+    "*-sd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S",
+        "D"
+      ]
+    },
+    "*-s": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "S"
+      ]
+    },
+    "*-wud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "W",
+        "U",
+        "D"
+      ]
+    },
+    "*-wu": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "W",
+        "U"
+      ]
+    },
+    "*-wd": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "W",
+        "D"
+      ]
+    },
+    "*-w": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "W"
+      ]
+    },
+    "*-ud": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "U",
+        "D"
+      ]
+    },
+    "*-u": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "U"
+      ]
+    },
+    "*-d": {
+      "base": "appliedstorage:block/cable-dense",
+      "selectiveElements": [
+        "Core",
+        "D"
+      ]
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-none"
+    ],
+    "appliedstorage": [
+      "*-none"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "extraSections": [
+        {
+          "title": "appliedstorage:handbook-guide-title",
+          "text": "appliedstorage:handbook-guide-text"
+        }
+      ]
+    },
+    "appliedstorage": {
+      "role": "cable",
+      "dense": true
+    }
+  },
+  "drops": [
+    {
+      "type": "block",
+      "code": "appliedstorage:cable-dense-none",
+      "quantity": {
+        "avg": 1
+      }
+    }
+  ],
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/chute",
+    "break": "game:block/chute",
+    "hit": "game:block/chute"
+  },
+  "drawtype": "json",
+  "faceCullMode": "NeverCull",
+  "emitSideAo": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "resistance": 1,
+  "collisionbox": {
+    "x1": 0.2825,
+    "y1": 0.2825,
+    "z1": 0.2825,
+    "x2": 0.7175,
+    "y2": 0.7175,
+    "z2": 0.7175
+  },
+  "selectionbox": {
+    "x1": 0.2825,
+    "y1": 0.2825,
+    "z1": 0.2825,
+    "x2": 0.7175,
+    "y2": 0.7175,
+    "z2": 0.7175
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": -22,
+      "y": -45,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "scale": 2.0
+  }
+}

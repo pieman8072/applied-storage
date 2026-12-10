@@ -1,0 +1,121 @@
+{
+  "code": "storagecell",
+  "class": "appliedstorage.StorageCell",
+  "maxstacksize": 1,
+  "variantgroups": [
+    {
+      "code": "size",
+      "states": [
+        "1k",
+        "4k",
+        "16k",
+        "64k"
+      ]
+    }
+  ],
+  "shape": {
+    "base": "appliedstorage:item/storagecell"
+  },
+  "texturesByType": {
+    "*-1k": {
+      "led": {
+        "base": "appliedstorage:item/led-1k"
+      }
+    },
+    "*-4k": {
+      "led": {
+        "base": "appliedstorage:item/led-4k"
+      }
+    },
+    "*-16k": {
+      "led": {
+        "base": "appliedstorage:item/led-16k"
+      }
+    },
+    "*-64k": {
+      "led": {
+        "base": "appliedstorage:item/led-64k"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "appliedstorage": [
+      "*"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "extraSections": [
+        {
+          "title": "appliedstorage:handbook-guide-title",
+          "text": "appliedstorage:handbook-guide-text"
+        }
+      ]
+    }
+  },
+  "guiTransform": {
+    "translation": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+    },
+    "rotation": {
+      "x": -22,
+      "y": -45,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.3,
+      "z": 0.5
+    },
+    "scale": 2.4
+  },
+  "groundTransform": {
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 2.5
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -0.75,
+      "y": -0.2,
+      "z": -0.6
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
+    "scale": 0.8
+  },
+  "fpHandTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0.2,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": -30,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0.2,
+      "z": 0.5
+    },
+    "scale": 2.2
+  }
+}

@@ -1,0 +1,412 @@
+[
+  {
+    "ingredientPattern": "QCA",
+    "shapeless": true,
+    "ingredients": {
+      "Q": {
+        "type": "item",
+        "code": "game:clearquartz",
+        "quantity": 1
+      },
+      "C": {
+        "type": "item",
+        "code": "game:ingot-copper",
+        "quantity": 1
+      },
+      "A": {
+        "type": "item",
+        "code": "game:ingot-gold",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:logicprocessor",
+      "quantity": 2
+    }
+  },
+  {
+    "ingredientPattern": "QC",
+    "shapeless": true,
+    "ingredients": {
+      "Q": {
+        "type": "item",
+        "code": "game:clearquartz",
+        "quantity": 1
+      },
+      "C": {
+        "type": "item",
+        "code": "game:ingot-copper",
+        "quantity": 1
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "block",
+      "code": "appliedstorage:cable-normal-none",
+      "quantity": 4
+    }
+  },
+  {
+    "ingredientPattern": "KKK,KA_",
+    "shapeless": true,
+    "ingredients": {
+      "K": {
+        "type": "block",
+        "code": "appliedstorage:cable-normal-none",
+        "quantity": 1
+      },
+      "A": {
+        "type": "item",
+        "code": "game:ingot-gold",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "appliedstorage:cable-dense-none",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "IQI,Q_Q,III",
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron",
+        "quantity": 1
+      },
+      "Q": {
+        "type": "item",
+        "code": "game:clearquartz",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:cellhousing",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "QCQ,CPC,QCQ",
+    "ingredients": {
+      "Q": {
+        "type": "item",
+        "code": "game:clearquartz",
+        "quantity": 1
+      },
+      "C": {
+        "type": "item",
+        "code": "game:ingot-copper",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecomponent-1k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "GKG,KPK,GKG",
+    "ingredients": {
+      "G": {
+        "type": "item",
+        "code": "game:ingot-gold",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-1k",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecomponent-4k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "GKG,KPK,GKG",
+    "ingredients": {
+      "G": {
+        "type": "item",
+        "code": "game:ingot-silver",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-4k",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecomponent-16k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "GKG,KPK,GKG",
+    "ingredients": {
+      "G": {
+        "type": "item",
+        "code": "game:ingot-steel",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-16k",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecomponent-64k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "IQI,QPQ,IQI",
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron",
+        "quantity": 1
+      },
+      "Q": {
+        "type": "item",
+        "code": "game:clearquartz",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "appliedstorage:controller",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "IKI,P_P,IKI",
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron",
+        "quantity": 1
+      },
+      "K": {
+        "type": "block",
+        "code": "appliedstorage:cable-normal-none",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "appliedstorage:drive-north",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "IGI,KPK,III",
+    "ingredients": {
+      "I": {
+        "type": "item",
+        "code": "game:ingot-iron",
+        "quantity": 1
+      },
+      "G": {
+        "type": "block",
+        "code": "game:glass-plain",
+        "quantity": 1
+      },
+      "K": {
+        "type": "block",
+        "code": "appliedstorage:cable-normal-none",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "block",
+      "code": "appliedstorage:terminal-north",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "TPC",
+    "shapeless": true,
+    "ingredients": {
+      "T": {
+        "type": "block",
+        "code": "appliedstorage:terminal-north",
+        "quantity": 1
+      },
+      "P": {
+        "type": "item",
+        "code": "appliedstorage:logicprocessor",
+        "quantity": 1
+      },
+      "C": {
+        "type": "item",
+        "code": "game:ingot-copper",
+        "quantity": 1
+      }
+    },
+    "width": 3,
+    "height": 1,
+    "output": {
+      "type": "block",
+      "code": "appliedstorage:craftingterminal-north",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "HK",
+    "shapeless": true,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "appliedstorage:cellhousing",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-1k",
+        "quantity": 1
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecell-1k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "HK",
+    "shapeless": true,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "appliedstorage:cellhousing",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-4k",
+        "quantity": 1
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecell-4k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "HK",
+    "shapeless": true,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "appliedstorage:cellhousing",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-16k",
+        "quantity": 1
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecell-16k",
+      "quantity": 1
+    }
+  },
+  {
+    "ingredientPattern": "HK",
+    "shapeless": true,
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "code": "appliedstorage:cellhousing",
+        "quantity": 1
+      },
+      "K": {
+        "type": "item",
+        "code": "appliedstorage:storagecomponent-64k",
+        "quantity": 1
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "output": {
+      "type": "item",
+      "code": "appliedstorage:storagecell-64k",
+      "quantity": 1
+    }
+  }
+]

@@ -1,0 +1,101 @@
+{
+  "code": "drive",
+  "class": "appliedstorage.NetworkDevice",
+  "entityClass": "appliedstorage.Drive",
+  "variantgroups": [
+    {
+      "code": "side",
+      "states": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ]
+    }
+  ],
+  "behaviors": [
+    {
+      "name": "HorizontalOrientable",
+      "properties": {
+        "dropBlockFace": "north"
+      }
+    }
+  ],
+  "shapeByType": {
+    "*-north": {
+      "base": "appliedstorage:block/device",
+      "rotateY": 0
+    },
+    "*-east": {
+      "base": "appliedstorage:block/device",
+      "rotateY": 270
+    },
+    "*-south": {
+      "base": "appliedstorage:block/device",
+      "rotateY": 180
+    },
+    "*-west": {
+      "base": "appliedstorage:block/device",
+      "rotateY": 90
+    }
+  },
+  "textures": {
+    "front": {
+      "base": "appliedstorage:block/drive-front"
+    },
+    "side": {
+      "base": "appliedstorage:block/casing"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*-north"
+    ],
+    "appliedstorage": [
+      "*-north"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "extraSections": [
+        {
+          "title": "appliedstorage:handbook-guide-title",
+          "text": "appliedstorage:handbook-guide-text"
+        }
+      ]
+    },
+    "appliedstorage": {
+      "role": "drive"
+    }
+  },
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil"
+  },
+  "drawtype": "json",
+  "sideopaque": {
+    "all": true
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "resistance": 3,
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldRightReadyAnimation": "heldblockready",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "tpHandTransform": {
+    "translation": {
+      "x": -1.23,
+      "y": -0.91,
+      "z": -0.8
+    },
+    "rotation": {
+      "x": -2,
+      "y": 25,
+      "z": -78
+    },
+    "scale": 0.4
+  }
+}

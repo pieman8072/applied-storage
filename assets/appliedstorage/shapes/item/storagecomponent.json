@@ -1,0 +1,148 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "chip": "appliedstorage:item/component-1k",
+    "gold": "appliedstorage:item/gold"
+  },
+  "elements": [
+    {
+      "name": "Board",
+      "from": [
+        3.0,
+        0.0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        1.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chip",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#chip",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#chip",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#chip",
+          "uv": [
+            3.0,
+            15.0,
+            13.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#chip",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        },
+        "down": {
+          "texture": "#chip",
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chip",
+      "from": [
+        5.0,
+        1.0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        3.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gold",
+          "uv": [
+            5.0,
+            13.0,
+            11.0,
+            15.0
+          ]
+        },
+        "south": {
+          "texture": "#gold",
+          "uv": [
+            5.0,
+            13.0,
+            11.0,
+            15.0
+          ]
+        },
+        "east": {
+          "texture": "#gold",
+          "uv": [
+            5.0,
+            13.0,
+            11.0,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#gold",
+          "uv": [
+            5.0,
+            13.0,
+            11.0,
+            15.0
+          ]
+        },
+        "up": {
+          "texture": "#gold",
+          "uv": [
+            5.0,
+            5.0,
+            11.0,
+            11.0
+          ]
+        },
+        "down": {
+          "texture": "#gold",
+          "uv": [
+            5.0,
+            5.0,
+            11.0,
+            11.0
+          ]
+        }
+      }
+    }
+  ]
+}

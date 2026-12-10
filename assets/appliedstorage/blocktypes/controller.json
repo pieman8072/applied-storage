@@ -1,0 +1,72 @@
+{
+  "code": "controller",
+  "class": "appliedstorage.NetworkDevice",
+  "entityClass": "appliedstorage.Controller",
+  "shape": {
+    "base": "appliedstorage:block/device"
+  },
+  "textures": {
+    "front": {
+      "base": "appliedstorage:block/controller"
+    },
+    "side": {
+      "base": "appliedstorage:block/controller"
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "appliedstorage": [
+      "*"
+    ]
+  },
+  "attributes": {
+    "handbook": {
+      "extraSections": [
+        {
+          "title": "appliedstorage:handbook-guide-title",
+          "text": "appliedstorage:handbook-guide-text"
+        }
+      ]
+    },
+    "appliedstorage": {
+      "role": "controller"
+    }
+  },
+  "blockmaterial": "Metal",
+  "sounds": {
+    "place": "game:block/anvil",
+    "break": "game:block/anvil",
+    "hit": "game:block/anvil"
+  },
+  "drawtype": "json",
+  "sideopaque": {
+    "all": true
+  },
+  "sidesolid": {
+    "all": true
+  },
+  "resistance": 3,
+  "lightHsv": [
+    21,
+    4,
+    6
+  ],
+  "heldTpIdleAnimation": "holdbothhandslarge",
+  "heldRightReadyAnimation": "heldblockready",
+  "heldTpUseAnimation": "twohandplaceblock",
+  "tpHandTransform": {
+    "translation": {
+      "x": -1.23,
+      "y": -0.91,
+      "z": -0.8
+    },
+    "rotation": {
+      "x": -2,
+      "y": 25,
+      "z": -78
+    },
+    "scale": 0.4
+  }
+}
