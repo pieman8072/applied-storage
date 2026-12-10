@@ -142,6 +142,12 @@ png("block/terminal-front", screen(False))
 png("block/craftingterminal-front", screen(True))
 png("block/cable-normal", cable(False))
 png("block/cable-dense", cable(True))
+# smart cables: the cable with dark grooves where the channel strands run; lit strands are a separate overlay
+png("block/smartcable-normal", tex(lambda x, y: noisy((40, 34, 52), 4) if x % 4 in (1, 2) else (clamp(FLUIX[0] * 0.8), clamp(FLUIX[1] * 0.8), clamp(FLUIX[2] * 0.8), 255)))
+png("block/smartcable-dense", tex(lambda x, y: noisy((34, 30, 46), 4) if x % 3 == 1 else (clamp(120 * 0.85), clamp(70 * 0.85), clamp(190 * 0.85), 255)))
+STRAND_COLOURS = [(255, 255, 255), (255, 160, 40), (230, 70, 230), (90, 190, 255), (255, 235, 60), (120, 255, 80), (255, 120, 170), (80, 255, 230)]
+for i, col in enumerate(STRAND_COLOURS):
+    png(f"block/strand-{i}", tex(lambda x, y, col=col: (col[0], col[1], col[2], 255)))
 png("block/cable-core", tex(lambda x, y: noisy((200, 200, 215), 6) if (x + y) % 3 else noisy((150, 150, 165), 4)))
 
 png("item/housing", tex(lambda x, y: noisy((150, 154, 164), 5) if (x + y) % 6 else noisy((110, 114, 124), 4)))
@@ -193,6 +199,36 @@ for kind, (lo, hi) in (("normal", (6, 10)), ("dense", (5, 11))):
     for n, c in arms.items():
         els.append(box(n, *c, "cable"))
     w(f"shapes/block/cable-{kind}.json", shape({"cable": f"{MODID}:block/cable-{kind}", "core": f"{MODID}:block/cable-core"}, els))
+
+
+def strand_elements(lo, hi):
+    """8 strands per arm (2 on each long side), named L{FACE}{i}; FACE = N E S W U D."""
+    els = []
+    arms = {
+        "N": ("z", 0, lo), "S": ("z", hi, 16), "W": ("x", 0, lo), "E": ("x", hi, 16), "D": ("y", 0, lo), "U": ("y", hi, 16),
+    }
+    w_ = hi - lo
+    centres = (lo + w_ * 0.3, lo + w_ * 0.7)
+    t = 0.3
+    for face, (axis, a1, a2) in arms.items():
+        others = [a for a in "xyz" if a != axis]
+        i = 0
+        for side_axis in others:
+            across = [a for a in others if a != side_axis][0]
+            for top in (True, False):
+                for c in centres:
+                    lo_b, hi_b = (hi, hi + t) if top else (lo - t, lo)
+                    box_ = {axis: (a1, a2), side_axis: (lo_b, hi_b), across: (c - 0.5, c + 0.5)}
+                    if i < 8:
+                        els.append(box(f"L{face}{i}", box_["x"][0], box_["y"][0], box_["z"][0],
+                                       box_["x"][1], box_["y"][1], box_["z"][1], f"s{i}"))
+                    i += 1
+    return els
+
+
+for kind, (lo, hi) in (("normal", (6, 10)), ("dense", (5, 11))):
+    w(f"shapes/block/smartcable-lights-{kind}.json",
+      shape({f"s{i}": f"{MODID}:block/strand-{i}" for i in range(8)}, strand_elements(lo, hi)))
 
 # items
 w("shapes/item/storagecell.json", shape({"housing": f"{MODID}:item/housing", "led": f"{MODID}:item/led-1k"}, [
@@ -281,6 +317,31 @@ for kind, (lo, hi) in (("normal", (6, 10)), ("dense", (5, 11))):
         "guiTransform": {"rotation": {"x": -22, "y": -45, "z": 0}, "origin": {"x": 0.5, "y": 0.5, "z": 0.5}, "scale": 2.0},
     })
 
+for kind, (lo, hi) in (("normal", (6, 10)), ("dense", (5, 11))):
+    sel = {"x1": lo / 16 - 0.03, "y1": lo / 16 - 0.03, "z1": lo / 16 - 0.03,
+           "x2": hi / 16 + 0.03, "y2": hi / 16 + 0.03, "z2": hi / 16 + 0.03}
+    shape_by_type = {}
+    for st in CONN_STATES:
+        elems = ["Core"] + [c.upper() for c in st if st != "none"]
+        shape_by_type[f"*-{st}"] = {"base": f"{MODID}:block/cable-{kind}", "selectiveElements": elems}
+    textures = {"cable": {"base": f"{MODID}:block/smartcable-{kind}"}, "core": {"base": f"{MODID}:block/cable-core"}}
+    for i in range(8):
+        textures[f"s{i}"] = {"base": f"{MODID}:block/strand-{i}"}
+    w(f"blocktypes/smartcable-{kind}.json", {
+        "code": f"smartcable-{kind}", "class": "appliedstorage.Cable", "entityClass": "appliedstorage.SmartCable",
+        "variantgroups": [{"code": "conn", "states": CONN_STATES}],
+        "shapeByType": shape_by_type, "textures": textures,
+        "creativeinventory": {"general": ["*-none"], MODID: ["*-none"]},
+        "attributes": {"handbook": HANDBOOK, "appliedstorage": {"role": "cable", "dense": kind == "dense", "smart": True}},
+        "drops": [{"type": "block", "code": f"{MODID}:smartcable-{kind}-none", "quantity": {"avg": 1}}],
+        "blockmaterial": "Metal",
+        "sounds": {"place": "game:block/chute", "break": "game:block/chute", "hit": "game:block/chute"},
+        "drawtype": "json", "faceCullMode": "NeverCull", "emitSideAo": {"all": False},
+        "sideopaque": {"all": False}, "sidesolid": {"all": False}, "lightAbsorption": 0, "resistance": 1,
+        "collisionbox": sel, "selectionbox": sel,
+        "guiTransform": {"rotation": {"x": -22, "y": -45, "z": 0}, "origin": {"x": 0.5, "y": 0.5, "z": 0.5}, "scale": 2.0},
+    })
+
 # ---------------------------------------------------------------- items
 w("itemtypes/storagecell.json", {
     "code": "storagecell", "class": "appliedstorage.StorageCell", "maxstacksize": 1,
@@ -340,6 +401,9 @@ recipes = [
     shapeless("QCA", {"Q": Q, "C": CU, "A": AU}, out("item", "logicprocessor", 2)),
     shapeless("QC", {"Q": Q, "C": CU}, out("block", "cable-normal-none", 4)),
     shapeless("KKKKA", {"K": CABLE, "A": AU}, out("block", "cable-dense-none", 1)),
+    shapeless("KQ", {"K": CABLE, "Q": Q}, out("block", "smartcable-normal-none", 1)),
+    shapeless("KQ", {"K": ing("block", f"{MODID}:cable-dense-none"), "Q": Q}, out("block", "smartcable-dense-none", 1)),
+    shapeless("SSSSA", {"S": ing("block", f"{MODID}:smartcable-normal-none"), "A": AU}, out("block", "smartcable-dense-none", 1)),
     shaped("IQI,Q_Q,III", {"I": FE, "Q": Q}, out("item", "cellhousing")),
     shaped("QCQ,CPC,QCQ", {"Q": Q, "C": CU, "P": P}, out("item", "storagecomponent-1k")),
     shaped("GKG,KPK,GKG", {"G": AU, "K": ing("item", f"{MODID}:storagecomponent-1k"), "P": P}, out("item", "storagecomponent-4k")),
@@ -370,6 +434,12 @@ lang = {
     "blockdesc-cable-normal-*": "Connects network devices. Carries 8 channels (by default).",
     "block-cable-dense-*": "ME dense cable",
     "blockdesc-cable-dense-*": "A bundle of cables that carries 32 channels (by default).",
+    "block-smartcable-normal-*": "ME smart cable",
+    "blockdesc-smartcable-normal-*": "A cable whose strands light up, one for each channel running through it (up to 8).",
+    "block-smartcable-dense-*": "ME dense smart cable",
+    "blockdesc-smartcable-dense-*": "A dense cable with 8 strands; each lights up for every 4 channels running through it (up to 32).",
+    "info-cable-channels": "Channels: {0} / {1}",
+    "info-cable-channels-nolimit": "Channels: {0}",
     "item-cellhousing": "Storage cell housing",
     "item-logicprocessor": "Logic processor",
     "itemdesc-logicprocessor": "A quartz circuit used in every network device.",
@@ -416,7 +486,10 @@ lang["handbook-guide-text"] = (
     "Channels: drives and terminals each need a channel. An ME cable carries 8 channels and a dense cable 32, and a "
     "controller sends up to 32 channels out of each side. A network without a controller can run at most 8 devices. "
     "The server can change or switch off channels in ModConfig/appliedstorage.json (ChannelMode: Default, X2, X3, X4 "
-    "or Infinite).")
+    "or Infinite).\n\n"
+    "Smart cables work like the plain ones, but their strands light up to show how many channels run through them: "
+    "one strand per channel on a smart cable, one strand per 4 channels on a dense smart cable. Look at a smart cable "
+    "to read the exact number.")
 w("lang/en.json", lang)
 
 

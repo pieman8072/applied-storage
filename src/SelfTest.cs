@@ -78,6 +78,22 @@ namespace AppliedStorage
                 Check($"{kind} cable dense flag", (GetBlock($"cable-{kind}-none") as BlockCable)?.Dense == (kind == "dense"), "wrong");
             }
 
+            foreach (string kind in new[] { "normal", "dense" })
+            {
+                var smart = World.Blocks.Where(b => b?.Code != null && b.Code.Domain == M && b.Code.Path.StartsWith($"smartcable-{kind}-")).ToList();
+                Check($"all 64 smart {kind} cable variants are BlockCable", smart.Count == 64 && smart.All(b => b is BlockCable), $"{smart.Count}");
+                Check($"every smart {kind} cable variant has the SmartCable block entity",
+                    smart.All(b => b.EntityClass != null && World.ClassRegistry.GetBlockEntity(b.EntityClass) == typeof(BlockEntitySmartCable)), "missing");
+                Check($"smart {kind} cable dense flag", (GetBlock($"smartcable-{kind}-none") as BlockCable)?.Dense == (kind == "dense"), "wrong");
+                Check($"smart {kind} cable code with arms", (GetBlock($"smartcable-{kind}-none") as BlockCable)?.CodeWithConn("ew")?.Path == $"smartcable-{kind}-ew", "wrong");
+                Check($"smart {kind} cable has all 8 strand textures", Enumerable.Range(0, 8).All(i => GetBlock($"smartcable-{kind}-ew")?.Textures?.ContainsKey("s" + i) == true), "missing");
+                Shape lights = Shape.TryGet(sapi, new AssetLocation(M, $"shapes/block/smartcable-lights-{kind}.json"));
+                var names = new HashSet<string>(lights?.Elements?.Select(e => e.Name) ?? Enumerable.Empty<string>());
+                string[] want = BlockEntitySmartCable.LitElements("neswud", 8);
+                Check($"smart {kind} light shape has every strand element ({want.Length})", lights != null && want.All(names.Contains),
+                    lights == null ? "shape missing" : string.Join(",", want.Where(n => !names.Contains(n)).Take(5)));
+            }
+
             foreach (var (code, kb) in ItemStorageCell.Sizes)
             {
                 Item cell = GetItem("storagecell-" + code);
@@ -90,7 +106,7 @@ namespace AppliedStorage
             int recipes = World.GridRecipes.Count(r => r.Output?.Code?.Domain == M);
             Check("grid recipes for the mod loaded (at least 16)", recipes >= 16, $"{recipes}");
             var outputs = new HashSet<string>(World.GridRecipes.Where(r => r.Output?.Code?.Domain == M).Select(r => r.Output.Code.Path));
-            foreach (string o in new[] { "controller", "drive-north", "terminal-north", "craftingterminal-north", "cable-normal-none", "cable-dense-none",
+            foreach (string o in new[] { "smartcable-normal-none", "smartcable-dense-none", "controller", "drive-north", "terminal-north", "craftingterminal-north", "cable-normal-none", "cable-dense-none",
                                          "storagecell-1k", "storagecell-64k", "storagecomponent-1k", "cellhousing", "logicprocessor" })
             {
                 Check($"a recipe makes {o}", outputs.Contains(o), "none");
@@ -101,7 +117,7 @@ namespace AppliedStorage
             foreach (string key in new[] { "info-online", "info-nochannel", "info-nonetwork", "info-channels", "info-channelmode",
                                            "status-online", "status-offline", "status-nonetwork", "status-nocells", "dialog-search",
                                            "dialog-sort-name", "dialog-sort-count", "dialog-clear", "slot-deposit", "slot-cells",
-                                           "info-cell-bytes", "info-cell-types", "info-cell-items", "blockhelp-open", "handbook-guide-text" })
+                                           "info-cell-bytes", "info-cell-types", "info-cell-items", "info-cable-channels", "info-cable-channels-nolimit", "blockhelp-open", "handbook-guide-text" })
             {
                 CheckLang($"{M}:{key}", "lang");
             }
@@ -204,6 +220,15 @@ namespace AppliedStorage
             Check("channel mode x3 (any case)", cfg.ChannelMultiplier() == 3, cfg.GetMode().ToString());
             cfg.ChannelMode = "None";
             Check("channel mode None = no limits", cfg.GetMode() == ChannelMode.Infinite && cfg.ChannelMultiplier() == 0, cfg.GetMode().ToString());
+            Check("smart cable: 0 channels light nothing", BlockEntitySmartCable.StrandsFor(0, false, 1) == 0, "lit");
+            Check("smart cable: 3 channels light 3 strands", BlockEntitySmartCable.StrandsFor(3, false, 1) == 3, $"{BlockEntitySmartCable.StrandsFor(3, false, 1)}");
+            Check("smart cable: 8 channels light all 8", BlockEntitySmartCable.StrandsFor(8, false, 1) == 8, $"{BlockEntitySmartCable.StrandsFor(8, false, 1)}");
+            Check("dense smart cable: 1 channel lights 1 strand", BlockEntitySmartCable.StrandsFor(1, true, 1) == 1, $"{BlockEntitySmartCable.StrandsFor(1, true, 1)}");
+            Check("dense smart cable: 9 channels light 3 strands", BlockEntitySmartCable.StrandsFor(9, true, 1) == 3, $"{BlockEntitySmartCable.StrandsFor(9, true, 1)}");
+            Check("dense smart cable: 32 channels light all 8", BlockEntitySmartCable.StrandsFor(32, true, 1) == 8, $"{BlockEntitySmartCable.StrandsFor(32, true, 1)}");
+            Check("X2 mode: 8 channels on a smart cable light 4", BlockEntitySmartCable.StrandsFor(8, false, 2) == 4, $"{BlockEntitySmartCable.StrandsFor(8, false, 2)}");
+            Check("lit strands only on connected arms", string.Join(",", BlockEntitySmartCable.LitElements("eu", 2)) == "LE0,LE1,LU0,LU1", string.Join(",", BlockEntitySmartCable.LitElements("eu", 2)));
+            Check("no arms, no strands", BlockEntitySmartCable.LitElements("none", 5).Length == 0, "some");
             Info("Channel mode on this server: " + AppliedStorageModSystem.Config.GetMode());
         }
 
@@ -271,6 +296,82 @@ namespace AppliedStorage
             ClearAll();
             RunChannelTests();
             ClearAll();
+            RunSmartCableTests();
+            ClearAll();
+        }
+
+        private void RunSmartCableTests()
+        {
+            ModConfig cfg = AppliedStorageModSystem.Config;
+            string oldMode = cfg.ChannelMode;
+            try
+            {
+                cfg.ChannelMode = "Default";
+                // controller - smart cables x1..x4 (x4 dense smart); terminal above x1, drives above x2 and x3
+                Put("controller", At(0, 0, 0));
+                Put("smartcable-normal-none", At(1, 0, 0));
+                Put("smartcable-normal-none", At(2, 0, 0));
+                Put("smartcable-normal-none", At(3, 0, 0));
+                Put("terminal-north", At(1, 1, 0));
+                Put("drive-north", At(2, 1, 0));
+                Put("drive-north", At(3, 1, 0));
+                Connect();
+                Nets.UpdateNodesIfDirty();
+                var s1 = World.BlockAccessor.GetBlockEntity(At(1, 0, 0)) as BlockEntitySmartCable;
+                var s2 = World.BlockAccessor.GetBlockEntity(At(2, 0, 0)) as BlockEntitySmartCable;
+                var s3 = World.BlockAccessor.GetBlockEntity(At(3, 0, 0)) as BlockEntitySmartCable;
+                Check("placed smart cables have their block entity", s1 != null && s2 != null && s3 != null, "missing");
+                if (s1 == null || s2 == null || s3 == null) return;
+                Check("smart cable next to the controller carries all 3 channels", s1.Channels == 3 && s1.Lit == 3 && s1.Capacity == 8, $"{s1.Channels} ch, {s1.Lit} lit, cap {s1.Capacity}");
+                Check("next smart cable carries 2", s2.Channels == 2 && s2.Lit == 2, $"{s2.Channels} ch, {s2.Lit} lit");
+                Check("last smart cable carries 1", s3.Channels == 1 && s3.Lit == 1, $"{s3.Channels} ch, {s3.Lit} lit");
+                Check("smart cable keeps its block entity when its arms change", World.BlockAccessor.GetBlock(At(3, 0, 0)).Code.Path == "smartcable-normal-wu"
+                    && World.BlockAccessor.GetBlockEntity(At(3, 0, 0)) == s3, World.BlockAccessor.GetBlock(At(3, 0, 0)).Code.Path);
+
+                // add a 4th device at the end: the counts follow
+                Put("smartcable-normal-none", At(4, 0, 0));
+                Put("drive-north", At(4, 1, 0));
+                Connect();
+                Nets.UpdateNodesIfDirty();
+                Check("adding a drive raises the counts", s1.Channels == 4 && s3.Channels == 2, $"{s1.Channels}/{s3.Channels}");
+                Check("the exchanged cable still reports", World.BlockAccessor.GetBlockEntity(At(3, 0, 0)) == s3 && s3.Lit == 2, $"{s3.Lit}");
+
+                // remove the controller: ad-hoc network, every cable carries all 4
+                Clear(At(0, 0, 0));
+                Nets.MarkDirty();
+                Nets.UpdateNodesIfDirty();
+                Check("without a controller every smart cable shows all 4 channels", s1.Channels == 4 && s3.Channels == 4, $"{s1.Channels}/{s3.Channels}");
+
+                // dense smart cable: 9 devices through it light 3 strands
+                ClearAll();
+                Put("controller", At(0, 0, 0));
+                Put("smartcable-dense-none", At(1, 0, 0));
+                for (int i = 2; i <= 4; i++) Put("cable-dense-none", At(i, 0, 0));
+                int n = 0;
+                for (int i = 2; i <= 4; i++)
+                    foreach (var (dy, dz) in new[] { (1, 0), (0, 1), (0, -1) })
+                    {
+                        Put("drive-north", At(i, dy, dz));
+                        n++;
+                    }
+                Connect();
+                Nets.UpdateNodesIfDirty();
+                var sd = World.BlockAccessor.GetBlockEntity(At(1, 0, 0)) as BlockEntitySmartCable;
+                Check("dense smart cable carrying 9 channels lights 3 strands", sd != null && sd.Channels == 9 && sd.Lit == 3 && sd.Capacity == 32,
+                    sd == null ? "missing" : $"{sd.Channels} ch, {sd.Lit} lit, cap {sd.Capacity}");
+
+                cfg.ChannelMode = "Infinite";
+                Nets.MarkDirty();
+                Nets.UpdateNodesIfDirty();
+                Check("Infinite mode: smart cable still counts channels, no limit shown", sd != null && sd.Channels == 9 && sd.Capacity == 0 && sd.Lit == 3,
+                    sd == null ? "missing" : $"{sd.Channels} ch, {sd.Lit} lit, cap {sd.Capacity}");
+                Info("Smart cable lights are drawn on the client (OnTesselation); check how they look in game.");
+            }
+            finally
+            {
+                cfg.ChannelMode = oldMode;
+                Nets.MarkDirty();
+            }
         }
 
         private void RunBasicNetworkTest()

@@ -23,6 +23,13 @@ buses, storage bus, interface, autocrafting, wireless terminal, fluids.
   side, ad-hoc 8m), storage ops across online drives' cells.
 - `src/Network/NetworkManager.cs`: server cache. Any network block placed/removed/cable variant change or BE
   load/unload marks it dirty; nodes (`INetworkNode` BEs) get `OnNetworkUpdated` on the next 500 ms tick.
+- Smart cables (1.1.0): `smartcable-{normal|dense}-{conn}`, same `BlockCable` class + attribute `smart`, BE
+  `BlockEntitySmartCable` (an `INetworkNode`; channels through it come from `StorageNetwork.ChannelsThrough`, filled by
+  the channel routing; ad-hoc networks: every block carries all online devices). Lit strands = ceil(ch * 8 / full),
+  full = 8m or 32m (dense). Drawn in `OnTesselation` as an extra mesh from `shapes/block/smartcable-lights-{kind}.json`
+  (elements `L{FACE}{i}`, 8 per arm, textures `s0..s7` = `block/strand-{i}`, listed in the blocktype's `textures` so
+  `GetTextureSource(block)` finds them), glow 255, cached per (block id, lit). `ExchangeBlock` keeps the BE and calls
+  `OnExchanged`.
 - `src/BlockEntities/`: `NodeState` (synced status shown in block info), controller, drive (10 `ItemSlotCell`s),
   `BlockEntityTerminal` / `BlockEntityCraftingTerminal`.
 - Terminal sync: viewers tracked via `inventory.OnInventoryOpened/Closed` (server). Every 500 ms a `TerminalSnapshot`
@@ -42,9 +49,10 @@ buses, storage bus, interface, autocrafting, wireless terminal, fluids.
 ## Testing
 - `src/SelfTest.cs`: registries, recipes, lang, cell maths (capacity, 63 kinds, bytes), kind equality, network in the
   world (cable variants, members, storage over two cells, snapshot packet round trip, store slot, shift-click routing,
-  grid refill/clear, cell removal), channels (normal vs dense, X2, Infinite, ad-hoc, 32 per controller side).
+  grid refill/clear, cell removal), channels (normal vs dense, X2, Infinite, ad-hoc, 32 per controller side),
+  smart cable counts/strands per piece (incl. BE kept across variant changes, ad-hoc, dense, Infinite).
 - Not testable in CI: dialogs, clicks, mouse cursor sync, recipe matching (`GridRecipe.Matches` needs a real player),
-  models and textures.
+  models, textures and the smart cable light mesh.
 - Local compile in a session: `apt-get install dotnet-sdk-10.0`, then stage the game DLLs from the user's
   `C:\Users\piema\AppData\Roaming\Vintagestory` (VintagestoryAPI/Lib, Mods/*, Lib/cairo-sharp, protobuf, Harmony,
   Newtonsoft) and build with `VINTAGE_STORY` pointing there.

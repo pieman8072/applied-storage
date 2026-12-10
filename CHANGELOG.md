@@ -2,6 +2,12 @@
 
 All notable changes to Applied Storage. Format: [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.1.0] - 2026-12-10
+
+### Added
+- **ME smart cable and ME dense smart cable.** They work like the plain cables, but their coloured strands light up to show how many channels run through each piece: one strand per channel on a smart cable (up to 8), one strand per 4 channels on a dense smart cable (up to 32). Look at a smart cable to read the exact number, e.g. "Channels: 5 / 8".
+- Recipes: an ME cable + clear quartz makes a smart cable; a dense cable + clear quartz, or 4 smart cables + a gold ingot, make a dense smart cable.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

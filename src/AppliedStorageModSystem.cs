@@ -26,6 +26,7 @@ namespace AppliedStorage
             api.RegisterBlockEntityClass("appliedstorage.Drive", typeof(BlockEntityDrive));
             api.RegisterBlockEntityClass("appliedstorage.Terminal", typeof(BlockEntityTerminal));
             api.RegisterBlockEntityClass("appliedstorage.CraftingTerminal", typeof(BlockEntityCraftingTerminal));
+            api.RegisterBlockEntityClass("appliedstorage.SmartCable", typeof(BlockEntitySmartCable));
         }
 
         public override void StartServerSide(ICoreServerAPI sapi)
@@ -62,6 +63,7 @@ namespace AppliedStorage
         {
             Config = new ModConfig();
             Networks = null;
+            BlockEntitySmartCable.ClearMeshCache();
             base.Dispose();
         }
     }

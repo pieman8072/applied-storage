@@ -10,6 +10,7 @@ Build an **ME controller**, connect **ME drives** full of **storage cells** and 
 |---|---|
 | **ME controller** | The heart of a network. Gives the network up to 32 channels on each side. |
 | **ME cable / dense cable** | Connects network blocks. A cable carries 8 channels, a dense cable 32. |
+| **ME smart cable / dense smart cable** | Like the plain cables, but their strands light up with the channels in use: one per channel on a smart cable, one per 4 channels on a dense smart cable. |
 | **ME drive** | Holds up to 10 storage cells. |
 | **ME terminal** | Shows, finds and hands out everything stored on the network. |
 | **ME crafting terminal** | A terminal with a 3x3 crafting grid that refills itself from the network. |
@@ -37,7 +38,7 @@ Drives and terminals each need a channel to work:
 - a network without a controller can run at most 8 devices;
 - devices nearest the controller get their channels first.
 
-Look at a controller, drive or terminal to see whether it has a channel and how many are in use.
+Look at a controller, drive or terminal to see whether it has a channel and how many are in use. Smart cables show it at a glance: their lit strands count the channels running through them, and looking at one shows the exact number.
 
 ## Server settings
 

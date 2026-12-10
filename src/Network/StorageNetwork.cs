@@ -18,6 +18,10 @@ namespace AppliedStorage
         public readonly List<BlockPos> Terminals = new List<BlockPos>();
         /// <summary>Devices (drives and terminals) that have a channel.</summary>
         public readonly HashSet<BlockPos> Online = new HashSet<BlockPos>();
+        /// <summary>How many channels run through each block (shown by smart cables).</summary>
+        public readonly Dictionary<BlockPos, int> ChannelsThrough = new Dictionary<BlockPos, int>();
+        /// <summary>The channel multiplier this network was built with (0 = no limits).</summary>
+        public int Multiplier;
         public int ChannelsUsed;
         public int DeviceCount => Drives.Count + Terminals.Count;
         public int OfflineCount => DeviceCount - Online.Count;
@@ -66,7 +70,8 @@ namespace AppliedStorage
                     }
                 }
             }
-            net.AssignChannels(cfg.ChannelMultiplier());
+            net.Multiplier = cfg.ChannelMultiplier();
+            net.AssignChannels(net.Multiplier);
             return net;
         }
 
@@ -78,25 +83,25 @@ namespace AppliedStorage
         private void AssignChannels(int m)
         {
             Online.Clear();
+            ChannelsThrough.Clear();
             List<BlockPos> devices = Drives.Concat(Terminals).ToList();
             if (TooBig)
             {
                 ChannelsUsed = 0;
                 return; // an oversized network does nothing (and says so)
             }
-            if (m == 0)
-            {
-                foreach (BlockPos d in devices) Online.Add(d);
-                ChannelsUsed = devices.Count;
-                return;
-            }
             if (Controllers.Count == 0)
             {
-                if (devices.Count <= 8 * m)
+                // Ad-hoc network: all devices share it, so every block carries all of their channels.
+                if (m == 0 || devices.Count <= 8 * m)
                 {
                     foreach (BlockPos d in devices) Online.Add(d);
                 }
                 ChannelsUsed = Online.Count;
+                if (ChannelsUsed > 0)
+                {
+                    foreach (BlockPos p in Members) ChannelsThrough[p] = ChannelsUsed;
+                }
                 return;
             }
 
@@ -142,7 +147,6 @@ namespace AppliedStorage
                 }
             }
 
-            var used = new Dictionary<BlockPos, int>();
             var faceUsed = new Dictionary<(BlockPos, int), int>();
             var path = new List<BlockPos>();
             foreach (BlockPos d in order)
@@ -158,18 +162,24 @@ namespace AppliedStorage
                     cur = up;
                 }
                 var root = rootFace[path[path.Count - 1]];
-                bool fits = faceUsed.GetValueOrDefault((root.ctrl, root.face)) < 32 * m;
-                foreach (BlockPos p in path)
+                if (m > 0)
                 {
-                    if (used.GetValueOrDefault(p) >= Capacity(blocks[p], m)) { fits = false; break; }
+                    bool fits = faceUsed.GetValueOrDefault((root.ctrl, root.face)) < 32 * m;
+                    foreach (BlockPos p in path)
+                    {
+                        if (ChannelsThrough.GetValueOrDefault(p) >= Capacity(blocks[p], m)) { fits = false; break; }
+                    }
+                    if (!fits) continue;
                 }
-                if (!fits) continue;
-                foreach (BlockPos p in path) used[p] = used.GetValueOrDefault(p) + 1;
+                foreach (BlockPos p in path) ChannelsThrough[p] = ChannelsThrough.GetValueOrDefault(p) + 1;
                 faceUsed[(root.ctrl, root.face)] = faceUsed.GetValueOrDefault((root.ctrl, root.face)) + 1;
                 Online.Add(d);
             }
             ChannelsUsed = Online.Count;
         }
+
+        /// <summary>Channels running through <paramref name="pos"/>.</summary>
+        public int ChannelsAt(BlockPos pos) => ChannelsThrough.GetValueOrDefault(pos);
 
         public static int Capacity(INetworkBlock b, int m) => b.Role == NetRole.Cable && b.Dense ? 32 * m : 8 * m;
 
