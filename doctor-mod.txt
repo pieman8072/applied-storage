@@ -1,0 +1,7 @@
+== Applied Storage 1.1.0 ==
+• Log deep scan: Applied Storage wrote 2 kind(s) of ordinary line(s) that sound like trouble (2 line(s))
+  [appliedstorage] [selftest] PASS a filled cell can't be stored in the network
+  [appliedstorage] [selftest] PASS the 64th kind is refused
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Applied Storage (/doctor deepscan appliedstorage)
+Everything about Applied Storage (/doctor mod appliedstorage)
