@@ -207,9 +207,66 @@ namespace AppliedStorage
             tf["transitionedHours"] = new Vintagestory.API.Datastructures.FloatArrayAttribute(new float[] { 0f });
             fresh.Attributes["transitionstate"] = tf;
             Check("spoilage state does not make a different kind", StackKey.Same(World, aged, fresh), "different");
-            StackKey.MergeTransitions(aged, 1, fresh, 3);
+            StackKey.MergeTransitions(World, aged, 1, fresh, 3);
             float merged = ((Vintagestory.API.Datastructures.FloatArrayAttribute)((Vintagestory.API.Datastructures.ITreeAttribute)aged.Attributes["transitionstate"])["transitionedHours"]).value[0];
             Check("merging averages spoilage by count (10 x 1 + 0 x 3) / 4 = 2.5", Math.Abs(merged - 2.5f) < 0.001f, $"{merged}");
+
+            // real food: an old batch last looked at 100 hours ago, plus the same amount of fresh food
+            double now = World.Calendar.TotalHours;
+            ItemStack oldBatch = SpoilingStack(4f, now - 100), freshBatch = SpoilingStack(0f, now);
+            ItemStack foodCell = Cell("1k");
+            CellContents fc = CellContents.Read(foodCell, World);
+            fc.Insert(World, oldBatch, 10);
+            fc.Insert(World, freshBatch, 10);
+            Check("fresh food put in with an old batch gets half its age (4 + 100 hours), not all its waiting time",
+                fc.Entries.Count == 1 && Math.Abs(AgeAt(fc.Entries[0].Proto, now) - 52) < 0.1, $"{fc.Entries.Count} kinds, {AgeAt(fc.Entries[0].Proto, now)} h");
+            fc = CellContents.Read(Cell("1k"), World);
+            fc.Insert(World, SpoilingStack(0f, now), 10);
+            fc.Insert(World, SpoilingStack(4f, now - 100), 10);
+            Check("the same the other way round", Math.Abs(AgeAt(fc.Entries[0].Proto, now) - 52) < 0.1, $"{AgeAt(fc.Entries[0].Proto, now)} h");
+            ItemStack untouched = quartz.Clone();
+            fc = CellContents.Read(Cell("1k"), World);
+            fc.Insert(World, SpoilingStack(4f, now - 100), 10);
+            fc.Insert(World, untouched, 10);
+            Check("food nobody has looked at yet counts as fresh", Math.Abs(AgeAt(fc.Entries[0].Proto, now) - 52) < 0.1, $"{AgeAt(fc.Entries[0].Proto, now)} h");
+
+            // items whose mod is missing stay in the cell when it is written again
+            ItemStack modCell = Cell("1k");
+            CellContents mc = CellContents.Read(modCell, World);
+            mc.Insert(World, quartz, 5);
+            mc.Write(modCell);
+            var raw = (Vintagestory.API.Datastructures.ITreeAttribute)modCell.Attributes["cell"];
+            var gone = new ItemStack(9999999, EnumItemClass.Item, 1, new Vintagestory.API.Datastructures.TreeAttribute(), World);
+            raw.SetItemstack("s1", gone);
+            raw.SetLong("c1", 7);
+            raw.SetInt("n", 2);
+            mc = CellContents.Read(modCell, World);
+            Check("an item from a missing mod is not listed", mc.Entries.Count == 1 && mc.TotalItems == 5, $"{mc.Entries.Count} kinds");
+            mc.Insert(World, quartz, 1);
+            mc.Write(modCell);
+            raw = (Vintagestory.API.Datastructures.ITreeAttribute)modCell.Attributes["cell"];
+            Check("but it is kept when the cell changes", raw.GetInt("n") == 2 && raw.GetLong("c1") == 7 && raw.GetItemstack("s1")?.Id == 9999999, $"n = {raw.GetInt("n")}, count {raw.GetLong("c1")}");
+        }
+
+        /// <summary>Quartz pretending to be food that had spoiled for some hours when it was last looked at.</summary>
+        private ItemStack SpoilingStack(float hours, double lastUpdated)
+        {
+            ItemStack st = Stack("game:clearquartz");
+            var t = new Vintagestory.API.Datastructures.TreeAttribute();
+            t.SetDouble("createdTotalHours", lastUpdated);
+            t.SetDouble("lastUpdatedTotalHours", lastUpdated);
+            t["freshHours"] = new Vintagestory.API.Datastructures.FloatArrayAttribute(new float[] { 200f });
+            t["transitionHours"] = new Vintagestory.API.Datastructures.FloatArrayAttribute(new float[] { 50f });
+            t["transitionedHours"] = new Vintagestory.API.Datastructures.FloatArrayAttribute(new float[] { hours });
+            st.Attributes["transitionstate"] = t;
+            return st;
+        }
+
+        /// <summary>How far a stack will have spoiled when the game next looks at it.</summary>
+        private static double AgeAt(ItemStack st, double now)
+        {
+            var t = (Vintagestory.API.Datastructures.ITreeAttribute)st.Attributes["transitionstate"];
+            return ((Vintagestory.API.Datastructures.FloatArrayAttribute)t["transitionedHours"]).value[0] + now - t.GetDouble("lastUpdatedTotalHours");
         }
 
         private void RunMiscTests()
@@ -483,6 +540,10 @@ namespace AppliedStorage
             Check("crafting grid refills emptied slots from the network", !grid[0].Empty && !grid[4].Empty && grid[1].Empty
                 && net.CountOf(World, quartz) == q0 - 1 && net.CountOf(World, flint) == f0 - 1, "not refilled");
             craft.ClearGrid(null);
+            protos[0].StackSize = 4; // a recipe that used 4 from one slot
+            craft.Refill(grid, protos);
+            Check("a slot that held 4 is refilled with 4", grid[0].StackSize == 4 && grid[4].StackSize == 1, $"{grid[0].StackSize}, {grid[4].StackSize}");
+            craft.ClearGrid(null);
             Check("clear grid puts everything back", grid.All(s => s.Empty) && net.CountOf(World, quartz) == q0 && net.CountOf(World, flint) == f0, "items left");
             Check("crafting output is empty with an empty grid", craft.TerminalInventory.OutputSlot.Empty, "has output");
             Check("crafting output slot refuses items", !craft.TerminalInventory.OutputSlot.CanHold(new DummySlot(quartz.Clone())), "accepted");
@@ -497,6 +558,42 @@ namespace AppliedStorage
             drive.Inventory[0].Itemstack = cell0;
             drive.Inventory[0].MarkDirty();
             Check("putting it back restores them", net.CountOf(World, quartz) == q0, $"{net.CountOf(World, quartz)}");
+
+            // food taken from two cells at once is averaged too
+            double now = World.Calendar.TotalHours;
+            foreach (var (slotNo, hours) in new[] { (5, 10f), (6, 30f) })
+            {
+                ItemStack fcell = Cell("1k");
+                CellContents fcc = CellContents.Read(fcell, World);
+                fcc.Insert(World, SpoilingStack(hours, now), 20);
+                fcc.Write(fcell);
+                drive.Inventory[slotNo].Itemstack = fcell;
+            }
+            ItemStack mixed = net.Extract(World, SpoilingStack(0, now), net.CountOf(World, quartz));
+            Check("taking the same food from several cells averages its age", mixed != null && AgeAt(mixed, now) > 5 && AgeAt(mixed, now) < 30, mixed == null ? "null" : $"{mixed.StackSize} at {AgeAt(mixed, now)} h");
+            net.Insert(World, mixed, mixed.StackSize);
+            drive.Inventory[5].Itemstack = drive.Inventory[6].Itemstack = null;
+
+            // something left in the store slot while the network was down goes in when it is back
+            ItemSlot store = term.TerminalInventory.DepositSlot;
+            store.Itemstack = flint.Clone();
+            store.Itemstack.StackSize = 3;
+            long flintBefore = net.CountOf(World, flint);
+            Nets.MarkDirty();
+            Nets.UpdateNodesIfDirty();
+            Check("a full store slot is emptied when the network comes back", store.Empty && net.CountOf(World, flint) == flintBefore + 3, $"{store.StackSize} left");
+
+            // a cable-only chunk loading at the edge of a network
+            net = Nets.GetNetwork(At(3, 0, 0));
+            Check("no unloaded chunks around the test network", net.UnloadedColumns.Count == 0, $"{net.UnloadedColumns.Count}");
+            int ver = Nets.Version;
+            Nets.OnColumnLoaded(5, 5);
+            Nets.GetNetwork(At(3, 0, 0));
+            Check("a chunk loading elsewhere doesn't rebuild networks", Nets.Version == ver, "rebuilt");
+            net.UnloadedColumns.Add((5, 5));
+            Nets.OnColumnLoaded(5, 5);
+            Nets.GetNetwork(At(3, 0, 0));
+            Check("a chunk loading at a network's edge rebuilds it", Nets.Version == ver + 1, "not rebuilt");
 
             // breaking the link
             Clear(At(2, 0, 0));

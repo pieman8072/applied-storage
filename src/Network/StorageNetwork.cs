@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 
 namespace AppliedStorage
@@ -26,6 +27,8 @@ namespace AppliedStorage
         public int DeviceCount => Drives.Count + Terminals.Count;
         public int OfflineCount => DeviceCount - Online.Count;
         public bool TooBig;
+        /// <summary>Chunk columns next to this network that weren't loaded when it was walked (it may go on in there).</summary>
+        public readonly HashSet<(int X, int Z)> UnloadedColumns = new HashSet<(int X, int Z)>();
         public ChannelMode Mode;
 
         private readonly Dictionary<BlockPos, INetworkBlock> blocks = new Dictionary<BlockPos, INetworkBlock>();
@@ -67,6 +70,10 @@ namespace AppliedStorage
                         }
                         net.blocks[q] = qb;
                         queue.Enqueue(q);
+                    }
+                    else if (ba.GetChunkAtBlockPos(q) == null)
+                    {
+                        net.UnloadedColumns.Add((q.X / GlobalConstants.ChunkSize, q.Z / GlobalConstants.ChunkSize));
                     }
                 }
             }
@@ -208,6 +215,7 @@ namespace AppliedStorage
         {
             stats = new StorageStats();
             var all = new List<CellEntry>();
+            var byItem = new Dictionary<(EnumItemClass, int), List<CellEntry>>(); // so only variants of one item are compared
             foreach (ItemSlot slot in CellSlots(world))
             {
                 CellContents c = CellContents.Read(slot.Itemstack, world);
@@ -219,12 +227,20 @@ namespace AppliedStorage
                 foreach (CellEntry e in c.Entries)
                 {
                     CellEntry same = null;
-                    foreach (CellEntry a in all)
+                    var key = (e.Proto.Class, e.Proto.Id);
+                    if (!byItem.TryGetValue(key, out List<CellEntry> kinds)) byItem[key] = kinds = new List<CellEntry>();
+                    foreach (CellEntry a in kinds)
                     {
                         if (StackKey.Same(world, a.Proto, e.Proto)) { same = a; break; }
                     }
-                    if (same != null) same.Count += e.Count;
-                    else all.Add(new CellEntry { Proto = e.Proto, Count = e.Count });
+                    if (same != null)
+                    {
+                        same.Count += e.Count;
+                        continue;
+                    }
+                    var entry = new CellEntry { Proto = e.Proto, Count = e.Count };
+                    kinds.Add(entry);
+                    all.Add(entry);
                 }
             }
             return all;
@@ -276,12 +292,11 @@ namespace AppliedStorage
                 CellContents c = CellContents.Read(slot.Itemstack, world);
                 CellEntry e = c.Find(world, proto);
                 if (e == null) continue;
-                if (result == null)
-                {
-                    result = e.Proto.Clone();
-                }
+                ItemStack kind = e.Proto;
                 long n = c.Extract(world, proto, amount - got);
                 if (n <= 0) continue;
+                if (result == null) result = kind.Clone();
+                else StackKey.MergeTransitions(world, result, got, kind, n);
                 c.Write(slot.Itemstack);
                 slot.MarkDirty();
                 got += n;

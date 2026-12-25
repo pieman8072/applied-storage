@@ -33,12 +33,15 @@ namespace AppliedStorage
         {
             base.StartServerSide(sapi);
             ModConfig config = null;
+            bool unreadable = false;
             try
             {
                 config = sapi.LoadModConfig<ModConfig>(ModId + ".json");
             }
             catch (Exception e)
             {
+                // Leave the file alone: writing the defaults over it would throw away the owner's settings for one typo.
+                unreadable = true;
                 Mod.Logger.Warning("Could not read ModConfig/{0}.json, using the defaults: {1}", ModId, e.Message);
             }
             if (config == null)
@@ -46,7 +49,10 @@ namespace AppliedStorage
                 config = new ModConfig();
             }
             // Always write it back so new settings show up in older files.
-            try { sapi.StoreModConfig(config, ModId + ".json"); } catch (Exception) { }
+            if (!unreadable)
+            {
+                try { sapi.StoreModConfig(config, ModId + ".json"); } catch (Exception) { }
+            }
             Config = config;
             Mod.Logger.Notification("Channel mode: {0}", config.GetMode());
 

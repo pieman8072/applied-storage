@@ -32,6 +32,24 @@ namespace AppliedStorage
         {
             this.sapi = sapi;
             sapi.Event.RegisterGameTickListener(_ => UpdateNodesIfDirty(), 500);
+            sapi.Event.ChunkColumnLoaded += (coord, _) => OnColumnLoaded(coord.X, coord.Y);
+        }
+
+        /// <summary>
+        /// Plain cables have no block entity, so a chunk with nothing but cables says nothing when it loads. If a network
+        /// stopped at that chunk's edge, it has to be walked again.
+        /// </summary>
+        public void OnColumnLoaded(int chunkX, int chunkZ)
+        {
+            if (cacheDirty) return;
+            foreach (StorageNetwork net in byPos.Values)
+            {
+                if (net.UnloadedColumns.Count > 0 && net.UnloadedColumns.Contains((chunkX, chunkZ)))
+                {
+                    MarkDirty();
+                    return;
+                }
+            }
         }
 
         public void MarkDirty()

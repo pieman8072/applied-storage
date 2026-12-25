@@ -88,24 +88,50 @@ namespace AppliedStorage
             return a.Equals(world, b, Ignored);
         }
 
-        /// <summary>Averages the spoilage progress of <paramref name="into"/> (count a) with that of <paramref name="from"/> (count b).</summary>
-        public static void MergeTransitions(ItemStack into, long a, ItemStack from, long b)
+        /// <summary>
+        /// Averages the spoilage of <paramref name="into"/> (count a) with that of <paramref name="from"/> (count b).
+        /// The game works out spoilage as "hours so far, plus the time since it was last looked at", so both parts are
+        /// averaged: otherwise fresh food put in with an old batch would also get all the time that batch has waited.
+        /// </summary>
+        public static void MergeTransitions(IWorldAccessor world, ItemStack into, long a, ItemStack from, long b)
         {
+            if (a < 0 || b <= 0 || a + b <= 0) return;
             try
             {
-                if (into.Attributes["transitionstate"] is not ITreeAttribute ta) return;
-                if (from.Attributes["transitionstate"] is not ITreeAttribute tb) return;
-                if (ta["transitionedHours"] is not FloatArrayAttribute fa || tb["transitionedHours"] is not FloatArrayAttribute fb) return;
-                if (fa.value == null || fb.value == null || fa.value.Length != fb.value.Length || a + b <= 0) return;
-                for (int i = 0; i < fa.value.Length; i++)
+                var ta = into.Attributes["transitionstate"] as ITreeAttribute;
+                var tb = from.Attributes["transitionstate"] as ITreeAttribute;
+                double now = world.Calendar.TotalHours;
+                if (!HasHours(ta) && !HasHours(tb)) return; // doesn't spoil, or neither was ever looked at
+                if (!HasHours(ta))
                 {
-                    fa.value[i] = (float)((fa.value[i] * (double)a + fb.value[i] * (double)b) / (a + b));
+                    ta = NewState(tb, now);
+                    into.Attributes["transitionstate"] = ta;
                 }
+                if (!HasHours(tb)) tb = NewState(ta, now);
+
+                float[] ha = ((FloatArrayAttribute)ta["transitionedHours"]).value, hb = ((FloatArrayAttribute)tb["transitionedHours"]).value;
+                if (ha.Length != hb.Length) return;
+                double w = b / (double)(a + b);
+                for (int i = 0; i < ha.Length; i++) ha[i] = (float)(ha[i] + (hb[i] - ha[i]) * w);
+                double la = ta.GetDouble("lastUpdatedTotalHours", now), lb = tb.GetDouble("lastUpdatedTotalHours", now);
+                ta.SetDouble("lastUpdatedTotalHours", la + (lb - la) * w);
             }
             catch (Exception)
             {
                 // spoilage data in an unexpected shape: keep the stored one
             }
+        }
+
+        private static bool HasHours(ITreeAttribute t) => (t?["transitionedHours"] as FloatArrayAttribute)?.value != null;
+
+        /// <summary>The state of a perfectly fresh item of the same kind as <paramref name="like"/>.</summary>
+        private static ITreeAttribute NewState(ITreeAttribute like, double now)
+        {
+            ITreeAttribute t = like.Clone();
+            t["transitionedHours"] = new FloatArrayAttribute(new float[((FloatArrayAttribute)like["transitionedHours"]).value.Length]);
+            t.SetDouble("createdTotalHours", now);
+            t.SetDouble("lastUpdatedTotalHours", now);
+            return t;
         }
     }
 
@@ -114,6 +140,8 @@ namespace AppliedStorage
     {
         public ItemStorageCell Cell;
         public List<CellEntry> Entries = new List<CellEntry>();
+        /// <summary>Items the game doesn't know right now (their mod is missing). Kept as they are, so they come back with it.</summary>
+        private readonly List<CellEntry> unknown = new List<CellEntry>();
 
         public long TotalItems
         {
@@ -140,7 +168,11 @@ namespace AppliedStorage
                 ItemStack proto = tree.GetItemstack("s" + i);
                 long count = tree.GetLong("c" + i);
                 if (proto == null || count <= 0) continue;
-                if (proto.Collectible == null && !proto.ResolveBlockOrItem(world)) continue; // item from a removed mod
+                if (proto.Collectible == null && !proto.ResolveBlockOrItem(world)) 
+                {
+                    c.unknown.Add(new CellEntry { Proto = proto, Count = count });
+                    continue;
+                }
                 proto.StackSize = 1;
                 c.Entries.Add(new CellEntry { Proto = proto, Count = count });
             }
@@ -151,7 +183,7 @@ namespace AppliedStorage
         {
             var tree = new TreeAttribute();
             int i = 0;
-            foreach (CellEntry e in Entries)
+            foreach (CellEntry e in Entries.Concat(unknown))
             {
                 if (e.Count <= 0) continue;
                 tree.SetItemstack("s" + i, e.Proto);
@@ -208,7 +240,7 @@ namespace AppliedStorage
             }
             else
             {
-                StackKey.MergeTransitions(e.Proto, e.Count, stack, n);
+                StackKey.MergeTransitions(world, e.Proto, e.Count, stack, n);
                 e.Count += n;
             }
             return n;

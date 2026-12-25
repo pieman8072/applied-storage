@@ -241,6 +241,7 @@ namespace AppliedStorage
         {
             NodeState s = NodeState.From(net, Pos, true);
             lastFingerprint = 0; // resend contents
+            if (Api?.Side == EnumAppSide.Server) DepositNow(); // something may have been left waiting while the network was down
             if (s.SameAs(State)) return;
             State = s;
             MarkDirty();
@@ -390,7 +391,11 @@ namespace AppliedStorage
             ItemStack taken = net.Extract(world, proto, want);
             if (taken == null) return;
             if (mouse.Empty) mouse.Itemstack = taken;
-            else mouse.Itemstack.StackSize += taken.StackSize;
+            else
+            {
+                StackKey.MergeTransitions(world, mouse.Itemstack, mouse.StackSize, taken, taken.StackSize);
+                mouse.Itemstack.StackSize += taken.StackSize;
+            }
             mouse.MarkDirty();
         }
 
@@ -620,8 +625,7 @@ namespace AppliedStorage
             for (int i = 0; i < grid.Length; i++)
             {
                 if (grid[i].Empty) continue;
-                before[i] = grid[i].Itemstack.Clone();
-                before[i].StackSize = 1;
+                before[i] = grid[i].Itemstack.Clone(); // with its count: some recipes use several from one slot
             }
             batching = true;
             try
@@ -641,7 +645,7 @@ namespace AppliedStorage
             return true;
         }
 
-        /// <summary>Fills each emptied grid slot with one more of what it held, from the network.</summary>
+        /// <summary>Fills each emptied grid slot from the network with as many as it held before the craft.</summary>
         public void Refill(ItemSlot[] grid, ItemStack[] before)
         {
             StorageNetwork net = OnlineNetwork;
@@ -649,7 +653,7 @@ namespace AppliedStorage
             for (int i = 0; i < grid.Length; i++)
             {
                 if (!grid[i].Empty || before[i] == null) continue;
-                ItemStack got = net.Extract(Api.World, before[i], 1);
+                ItemStack got = net.Extract(Api.World, before[i], Math.Max(1, before[i].StackSize));
                 if (got != null) grid[i].Itemstack = got;
             }
         }

@@ -2,6 +2,17 @@
 
 All notable changes to Applied Storage. Format: [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.1.1] - 2026-12-26
+
+### Fixed
+- **Fresh food no longer ages in one go when it is stored with an old batch.** The two batches' ages are now averaged properly, also when food comes from several cells or lands on a stack on the cursor.
+- **The crafting grid refills fully for recipes that use several items from one slot.** It only put one back before, so the next craft didn't work.
+- **A long cable that crosses a chunk with nothing but cables connects again after loading a world.** Before, the terminal could say there is no network until a cable was touched.
+- Items from a mod that is missing stay in their cell instead of vanishing when the cell is next used. They come back when the mod does.
+- Items left in the store slot while the network was down go in as soon as it is back.
+- A typing mistake in `ModConfig/appliedstorage.json` no longer makes the mod overwrite the whole file with the defaults.
+- Terminals on big networks do much less work while they are open.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added
