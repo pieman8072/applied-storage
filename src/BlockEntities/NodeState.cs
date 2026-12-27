@@ -88,4 +88,32 @@ namespace AppliedStorage
             return api is ICoreServerAPI ? AppliedStorageModSystem.Networks?.GetNetwork(pos) : null;
         }
     }
+
+    /// <summary>
+    /// Sends the slots of a drive or terminal to a player who opens it. The game itself sends nothing then, only changes
+    /// made while the player has it open, so anything somebody else did in between would be missing.
+    /// </summary>
+    internal static class SlotSync
+    {
+        public const int PacketSlots = 7101;
+
+        public static void Send(ICoreAPI api, IPlayer player, BlockPos pos, InventoryBase inv)
+        {
+            if (api is not ICoreServerAPI sapi || player is not IServerPlayer sp) return;
+            sapi.Network.SendBlockEntityPacket(sp, pos, PacketSlots, ToBytes(inv));
+        }
+
+        public static byte[] ToBytes(InventoryBase inv)
+        {
+            var tree = new TreeAttribute();
+            inv.ToTreeAttributes(tree);
+            return tree.ToBytes();
+        }
+
+        public static void Read(InventoryBase inv, byte[] data)
+        {
+            inv.FromTreeAttributes(TreeAttribute.CreateFromBytes(data));
+            for (int i = 0; i < inv.Count; i++) inv.MarkSlotDirty(i); // redraws the numbers on the slots
+        }
+    }
 }

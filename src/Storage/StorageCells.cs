@@ -47,7 +47,7 @@ namespace AppliedStorage
             CellContents c = CellContents.Read(inSlot.Itemstack, world);
             if (c == null) return;
             dsc.AppendLine(Lang.Get("appliedstorage:info-cell-bytes", c.UsedBytes, c.Cell.TotalBytes));
-            dsc.AppendLine(Lang.Get("appliedstorage:info-cell-types", c.Entries.Count, MaxTypes));
+            dsc.AppendLine(Lang.Get("appliedstorage:info-cell-types", c.Kinds, MaxTypes));
             dsc.AppendLine(Lang.Get("appliedstorage:info-cell-items", c.TotalItems));
             foreach (CellEntry e in c.Entries.OrderByDescending(e => e.Count).Take(5))
             {
@@ -86,6 +86,25 @@ namespace AppliedStorage
             if (a == null || b == null) return false;
             if (a.Id != b.Id || a.Class != b.Class) return false;
             return a.Equals(world, b, Ignored);
+        }
+
+        /// <summary>
+        /// Averages what differs between two stacks of one kind, spoilage and temperature, by count. Call it before the
+        /// counts are added up, wherever items are put together without the game's own stack merging.
+        /// </summary>
+        public static void Merge(IWorldAccessor world, ItemStack into, long a, ItemStack from, long b)
+        {
+            MergeTransitions(world, into, a, from, b);
+            MergeTemperature(world, into, a, from, b);
+        }
+
+        /// <summary>Averages the temperature by count, like the game does when two stacks are merged.</summary>
+        public static void MergeTemperature(IWorldAccessor world, ItemStack into, long a, ItemStack from, long b)
+        {
+            CollectibleObject c = into.Collectible;
+            if (a < 0 || b <= 0 || (!c.HasTemperature(into) && !c.HasTemperature(from))) return;
+            float ta = c.GetTemperature(world, into), tb = c.GetTemperature(world, from);
+            c.SetTemperature(world, into, (float)((ta * (double)a + tb * (double)b) / (a + b)));
         }
 
         /// <summary>
@@ -153,7 +172,11 @@ namespace AppliedStorage
             }
         }
 
-        public long UsedBytes => Entries.Count * Cell.BytesPerType + (TotalItems + ItemStorageCell.ItemsPerByte - 1) / ItemStorageCell.ItemsPerByte;
+        /// <summary>Kinds and items that take up room: the ones from a missing mod too, although they aren't listed.</summary>
+        public int Kinds => Entries.Count + unknown.Count;
+        private long ItemsInside => TotalItems + unknown.Sum(e => e.Count);
+
+        public long UsedBytes => Kinds * Cell.BytesPerType + (ItemsInside + ItemStorageCell.ItemsPerByte - 1) / ItemStorageCell.ItemsPerByte;
 
         /// <summary>Reads the contents of a cell stack; null if it isn't a storage cell.</summary>
         public static CellContents Read(ItemStack cellStack, IWorldAccessor world)
@@ -208,7 +231,7 @@ namespace AppliedStorage
         public long Room(IWorldAccessor world, ItemStack proto)
         {
             if (!CanStore(proto)) return 0;
-            long types = Entries.Count;
+            long types = Kinds;
             if (Find(world, proto) == null)
             {
                 if (types >= ItemStorageCell.MaxTypes) return 0;
@@ -216,7 +239,7 @@ namespace AppliedStorage
             }
             long itemBytes = Cell.TotalBytes - types * Cell.BytesPerType;
             if (itemBytes <= 0) return 0;
-            return Math.Max(0, itemBytes * ItemStorageCell.ItemsPerByte - TotalItems);
+            return Math.Max(0, itemBytes * ItemStorageCell.ItemsPerByte - ItemsInside);
         }
 
         public static bool CanStore(ItemStack proto)
@@ -240,7 +263,7 @@ namespace AppliedStorage
             }
             else
             {
-                StackKey.MergeTransitions(world, e.Proto, e.Count, stack, n);
+                StackKey.Merge(world, e.Proto, e.Count, stack, n);
                 e.Count += n;
             }
             return n;

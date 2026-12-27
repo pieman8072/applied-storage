@@ -192,13 +192,15 @@ namespace AppliedStorage
 
         // ------------------------------------------------------------------ storage
 
+        // mayUse: which drives the player behind this may use (land claims); null = all of them.
+
         /// <summary>The storage cell slots of every drive with a channel.</summary>
-        public List<ItemSlot> CellSlots(IWorldAccessor world)
+        public List<ItemSlot> CellSlots(IWorldAccessor world, System.Func<BlockPos, bool> mayUse = null)
         {
             var list = new List<ItemSlot>();
             foreach (BlockPos d in Drives)
             {
-                if (!Online.Contains(d)) continue;
+                if (!Online.Contains(d) || mayUse?.Invoke(d) == false) continue;
                 if (world.BlockAccessor.GetBlockEntity(d) is BlockEntityDrive drive)
                 {
                     foreach (ItemSlot slot in drive.Inventory)
@@ -211,18 +213,18 @@ namespace AppliedStorage
         }
 
         /// <summary>Everything stored, merged across cells.</summary>
-        public List<CellEntry> ListContents(IWorldAccessor world, out StorageStats stats)
+        public List<CellEntry> ListContents(IWorldAccessor world, out StorageStats stats, System.Func<BlockPos, bool> mayUse = null)
         {
             stats = new StorageStats();
             var all = new List<CellEntry>();
             var byItem = new Dictionary<(EnumItemClass, int), List<CellEntry>>(); // so only variants of one item are compared
-            foreach (ItemSlot slot in CellSlots(world))
+            foreach (ItemSlot slot in CellSlots(world, mayUse))
             {
                 CellContents c = CellContents.Read(slot.Itemstack, world);
                 stats.Cells++;
                 stats.UsedBytes += c.UsedBytes;
                 stats.TotalBytes += c.Cell.TotalBytes;
-                stats.UsedTypes += c.Entries.Count;
+                stats.UsedTypes += c.Kinds;
                 stats.TotalTypes += ItemStorageCell.MaxTypes;
                 foreach (CellEntry e in c.Entries)
                 {
@@ -246,10 +248,10 @@ namespace AppliedStorage
             return all;
         }
 
-        public long CountOf(IWorldAccessor world, ItemStack proto)
+        public long CountOf(IWorldAccessor world, ItemStack proto, System.Func<BlockPos, bool> mayUse = null)
         {
             long n = 0;
-            foreach (ItemSlot slot in CellSlots(world))
+            foreach (ItemSlot slot in CellSlots(world, mayUse))
             {
                 n += CellContents.Read(slot.Itemstack, world).Find(world, proto)?.Count ?? 0;
             }
@@ -257,11 +259,11 @@ namespace AppliedStorage
         }
 
         /// <summary>Stores up to <paramref name="amount"/> of <paramref name="stack"/>'s kind; returns how many went in.</summary>
-        public long Insert(IWorldAccessor world, ItemStack stack, long amount)
+        public long Insert(IWorldAccessor world, ItemStack stack, long amount, System.Func<BlockPos, bool> mayUse = null)
         {
             if (stack == null || amount <= 0 || !CellContents.CanStore(stack)) return 0;
             long left = amount;
-            List<ItemSlot> slots = CellSlots(world);
+            List<ItemSlot> slots = CellSlots(world, mayUse);
             // Cells that already hold this kind first, then any cell with room for a new kind.
             for (int pass = 0; pass < 2 && left > 0; pass++)
             {
@@ -282,12 +284,12 @@ namespace AppliedStorage
         }
 
         /// <summary>Takes up to <paramref name="amount"/> items of this kind out; returns a stack of them, or null.</summary>
-        public ItemStack Extract(IWorldAccessor world, ItemStack proto, long amount)
+        public ItemStack Extract(IWorldAccessor world, ItemStack proto, long amount, System.Func<BlockPos, bool> mayUse = null)
         {
             if (proto == null || amount <= 0) return null;
             long got = 0;
             ItemStack result = null;
-            foreach (ItemSlot slot in CellSlots(world))
+            foreach (ItemSlot slot in CellSlots(world, mayUse))
             {
                 CellContents c = CellContents.Read(slot.Itemstack, world);
                 CellEntry e = c.Find(world, proto);
@@ -296,7 +298,7 @@ namespace AppliedStorage
                 long n = c.Extract(world, proto, amount - got);
                 if (n <= 0) continue;
                 if (result == null) result = kind.Clone();
-                else StackKey.MergeTransitions(world, result, got, kind, n);
+                else StackKey.Merge(world, result, got, kind, n);
                 c.Write(slot.Itemstack);
                 slot.MarkDirty();
                 got += n;

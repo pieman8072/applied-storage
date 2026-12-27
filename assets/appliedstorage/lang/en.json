@@ -43,7 +43,7 @@
   "status-online": "{0} item types, {1} items. {2} / {3} bytes used.",
   "status-offline": "This terminal has no channel: check the controller and cables.",
   "status-nonetwork": "This terminal is not connected to a network.",
-  "status-nocells": "No storage cells in the network's drives.",
+  "status-nocells": "There are no storage cells you can use on this network.",
   "handbook-guide-title": "Applied Storage",
   "item-storagecell-1k": "1k ME storage cell",
   "itemdesc-storagecell-1k": "Stores 1024 bytes: up to 63 kinds of items, 8 items per byte. Each kind of item also takes 8 bytes. Put it in an ME drive.",

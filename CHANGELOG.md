@@ -2,14 +2,20 @@
 
 All notable changes to Applied Storage. Format: [Keep a Changelog](https://keepachangelog.com/).
 
-## [1.1.1] - 2026-12-26
+## [1.1.1] - 2026-12-27
 
 ### Fixed
+- **Number keys no longer take the crafting result for free.** Pressing the number of an empty hotbar slot over the result of a crafting terminal gave the item without using the ingredients.
+- **Shift-clicking a recipe that gives something back no longer loses the result.** For a recipe that returns an empty container, you got two containers and no result.
+- **Land claims count for the network too.** You only see, take from and fill drives you are allowed to use, also when a cable touches somebody else's network at the edge of their claim.
 - **Fresh food no longer ages in one go when it is stored with an old batch.** The two batches' ages are now averaged properly, also when food comes from several cells or lands on a stack on the cursor.
-- **The crafting grid refills fully for recipes that use several items from one slot.** It only put one back before, so the next craft didn't work.
+- **The crafting grid refills fully.** After every craft each slot is topped up from the network to what it held before. It only put one item back into empty slots, so recipes that use several items from one slot stopped after one craft.
 - **A long cable that crosses a chunk with nothing but cables connects again after loading a world.** Before, the terminal could say there is no network until a cable was touched.
-- Items from a mod that is missing stay in their cell instead of vanishing when the cell is next used. They come back when the mod does.
-- Items left in the store slot while the network was down go in as soon as it is back.
+- Items from a mod that is missing stay in their cell instead of vanishing when the cell is next used. They come back when the mod does, and until then they count towards the cell's size.
+- Items left in the store slot because the network was full or down go in by themselves as soon as there is room.
+- Looking at a drive shows the right number of bytes after items were stored or taken at a terminal, and opening a drive or crafting terminal shows what other players changed in it.
+- Chutes and hoppers can feed a terminal without an error in the server log for every item.
+- Hot and cold metal of the same kind stored together gets the average temperature. All of it used to take the temperature of the first piece.
 - A typing mistake in `ModConfig/appliedstorage.json` no longer makes the mod overwrite the whole file with the defaults.
 - Terminals on big networks do much less work while they are open.
 

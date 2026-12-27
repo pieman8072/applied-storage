@@ -246,6 +246,23 @@ namespace AppliedStorage
             mc.Write(modCell);
             raw = (Vintagestory.API.Datastructures.ITreeAttribute)modCell.Attributes["cell"];
             Check("but it is kept when the cell changes", raw.GetInt("n") == 2 && raw.GetLong("c1") == 7 && raw.GetItemstack("s1")?.Id == 9999999, $"n = {raw.GetInt("n")}, count {raw.GetLong("c1")}");
+            Check("and it takes up its room: 2 kinds x 8 + 13 items = 18 bytes", mc.UsedBytes == 18, $"{mc.UsedBytes}");
+            Check("so the cell can't be filled past its size", mc.Room(World, quartz) == (1024 - 16) * 8 - 13, $"{mc.Room(World, quartz)}");
+
+            // temperature is averaged by count, in both directions
+            ItemStack cold = Stack("game:ingot-copper");
+            if (cold == null) { Info("no copper ingot: temperature not tested"); return; }
+            ItemStack glowing = cold.Clone();
+            glowing.Collectible.SetTemperature(World, glowing, 1000);
+            foreach (var (first, n1, second, n2, want) in new[] { (glowing, 1, cold, 63, 35.3f), (cold, 1, glowing, 63, 984.7f) })
+            {
+                CellContents tc = CellContents.Read(Cell("1k"), World);
+                tc.Insert(World, first.Clone(), n1);
+                tc.Insert(World, second.Clone(), n2);
+                float temp = cold.Collectible.GetTemperature(World, tc.Entries[0].Proto);
+                Check($"{n1} ingot at {first.Collectible.GetTemperature(World, first):0} degrees and {n2} at {second.Collectible.GetTemperature(World, second):0} average to about {want}",
+                    tc.Entries.Count == 1 && tc.TotalItems == 64 && Math.Abs(temp - want) < 2, $"{tc.TotalItems} at {temp}");
+            }
         }
 
         /// <summary>Quartz pretending to be food that had spoiled for some hours when it was last looked at.</summary>
@@ -353,6 +370,8 @@ namespace AppliedStorage
                         Clear(At(dx, dy, dz));
 
             RunBasicNetworkTest();
+            ClearAll();
+            RunUseTests();
             ClearAll();
             RunChannelTests();
             ClearAll();
@@ -608,6 +627,238 @@ namespace AppliedStorage
             craft.TerminalInventory.OutputSlot.Itemstack = quartz.Clone();
             craft.OnBlockBroken(null);
             Check("breaking a crafting terminal doesn't drop the result preview", craft.TerminalInventory.OutputSlot.Empty, "kept");
+        }
+
+        /// <summary>Crafting, storing and what players see, on a small network of its own.</summary>
+        private void RunUseTests()
+        {
+            Put("controller", At(0, 0, 0));
+            Put("drive-north", At(1, 0, 0));
+            Put("terminal-north", At(2, 0, 0));
+            Put("craftingterminal-north", At(3, 0, 0));
+            Connect();
+            Nets.UpdateNodesIfDirty();
+            StorageNetwork net = Nets.GetNetwork(At(0, 0, 0));
+            var drive = World.BlockAccessor.GetBlockEntity(At(1, 0, 0)) as BlockEntityDrive;
+            var term = World.BlockAccessor.GetBlockEntity(At(2, 0, 0)) as BlockEntityTerminal;
+            var craft = World.BlockAccessor.GetBlockEntity(At(3, 0, 0)) as BlockEntityCraftingTerminal;
+            if (net == null || drive == null || term == null || craft == null) { Fail("network for the crafting tests", "missing"); return; }
+            drive.Inventory[0].Itemstack = Cell("1k");
+            drive.Inventory[1].Itemstack = Cell("4k");
+            drive.Inventory[0].MarkDirty();
+            net.Insert(World, Stack("game:clearquartz"), 1000);
+            net.Insert(World, Stack("game:flint"), 100);
+            RunCraftingTest(net, craft);
+            RunStoreSlotTest(net, term, drive);
+        }
+
+        /// <summary>
+        /// A recipe that matches without a player (the game's own check asks the player's events first). Using up the
+        /// ingredients is the game's code. It can give something back the way the game does: to the first free slot.
+        /// </summary>
+        private class TestRecipe : GridRecipe
+        {
+            public InventoryBase Pockets;
+            public ItemStack GivesBack;
+
+            public TestRecipe(IWorldAccessor world, ItemStack from, int amount, ItemStack to)
+            {
+                Name = new AssetLocation(M, "selftest");
+                Width = Height = 1;
+                ResolvedIngredients = new[] { Part(world, from, amount) };
+                Output = Part(world, to, 1);
+            }
+
+            private static CraftingRecipeIngredient Part(IWorldAccessor world, ItemStack stack, int amount)
+            {
+                var part = new CraftingRecipeIngredient { Type = stack.Class, Code = stack.Collectible.Code, Quantity = amount, Id = "A" };
+                part.Resolve(world, "Applied Storage self-test");
+                return part;
+            }
+
+            public override bool Matches(IPlayer forPlayer, IWorldAccessor world, ItemSlot[] slots, int gridWidth)
+                => MatchesAtPosition(0, 0, slots, gridWidth, Width, ResolvedIngredients);
+
+            public override bool ConsumeInput(IPlayer byPlayer, ItemSlot[] slots, int gridWidth)
+            {
+                bool ok = base.ConsumeInput(byPlayer, slots, gridWidth);
+                if (GivesBack != null)
+                {
+                    var from = new DummySlot(GivesBack.Clone());
+                    from.TryPutInto(Pockets.Api.World, Pockets.GetBestSuitedSlot(from).slot, from.StackSize);
+                }
+                return ok;
+            }
+        }
+
+        /// <summary>Crafting: whatever way the result is taken, the items before and after have to add up.</summary>
+        private void RunCraftingTest(StorageNetwork net, BlockEntityCraftingTerminal craft)
+        {
+            ItemStack quartz = Stack("game:clearquartz"), stick = Stack("game:stick"), bone = Stack("game:bone");
+            if (stick == null || bone == null) { Fail("crafting test items", "no stick or bone"); return; }
+            InventoryTerminal inv = craft.TerminalInventory;
+            ItemSlot[] grid = inv.GridSlots;
+            var pockets = new InventoryGeneric(10, "appliedstorageselftest", "1", sapi);
+            int InPockets(ItemStack kind) => pockets.Where(s => StackKey.Same(World, s.Itemstack, kind)).Sum(s => s.StackSize);
+            long Quartz() => net.CountOf(World, quartz) + grid.Sum(s => s.StackSize) + InPockets(quartz);
+            void Fill(int n)
+            {
+                grid[0].Itemstack = quartz.Clone();
+                grid[0].Itemstack.StackSize = n;
+                grid[0].MarkDirty();
+            }
+            void Reset()
+            {
+                craft.ClearGrid(null);
+                foreach (ItemSlot s in pockets) s.Itemstack = null;
+            }
+
+            try
+            {
+                var one = new TestRecipe(World, quartz, 1, stick) { Pockets = pockets };
+                craft.TestRecipes = new List<GridRecipe> { one };
+
+                // number keys: the game swaps two slots, and either of them can be the target
+                Fill(1);
+                Check("the grid shows the recipe's result", inv.OutputSlot.StackSize == 1 && StackKey.Same(World, inv.OutputSlot.Itemstack, stick), $"{inv.OutputSlot.StackSize}");
+                long q = Quartz();
+                for (int i = 0; i < 4; i++)
+                {
+                    inv.TryFlipItems(inv.OutputIndex, pockets[i]);
+                    pockets.TryFlipItems(i, inv.OutputSlot);
+                    grid[0].MarkDirty(); // shows the result again, like reopening the terminal
+                }
+                Check("number keys don't hand out the result for free", InPockets(stick) == 0 && Quartz() == q && inv.OutputSlot.StackSize == 1, $"{InPockets(stick)} results for {q - Quartz()} ingredients");
+                pockets[0].Itemstack = quartz.Clone();
+                inv.TryFlipItems(inv.OutputIndex, pockets[0]);
+                pockets.TryFlipItems(0, inv.OutputSlot);
+                Check("number keys don't put anything in the result slot", InPockets(quartz) == 1 && StackKey.Same(World, inv.OutputSlot.Itemstack, stick), $"{InPockets(quartz)} left");
+                Reset();
+
+                // one click: onto an empty cursor, onto the same item, onto something else
+                Fill(1);
+                q = Quartz();
+                var cursor = new DummySlot();
+                int n = craft.CraftInto(cursor, null, 1);
+                Check("one click makes one result from one ingredient", n == 1 && cursor.StackSize == 1 && Quartz() == q - 1, $"{cursor.StackSize} results for {q - Quartz()} ingredients");
+                n = craft.CraftInto(cursor, null, 1);
+                Check("a second click adds one to the cursor", n == 1 && cursor.StackSize == 2 && Quartz() == q - 2, $"{cursor.StackSize} results for {q - Quartz()} ingredients");
+                cursor.Itemstack = bone.Clone();
+                n = craft.CraftInto(cursor, null, 1);
+                Check("with something else on the cursor nothing is made or used", n == 0 && cursor.StackSize == 1 && Quartz() == q - 2, $"{n} made, {q - Quartz()} used");
+                cursor.Itemstack = stick.Clone();
+                cursor.Itemstack.StackSize = stick.Collectible.MaxStackSize;
+                n = craft.CraftInto(cursor, null, 1);
+                Check("with a full stack on the cursor nothing is made or used", n == 0 && cursor.StackSize == stick.Collectible.MaxStackSize && Quartz() == q - 2, $"{n} made, {q - Quartz()} used");
+                Check("the result can't be crafted into the terminal's own slots", craft.CraftInto(grid[1], null, 1) == 0 && grid[1].Empty && Quartz() == q - 2, "accepted");
+                Reset();
+
+                // shift-click: the slot is topped up after every craft
+                Fill(1);
+                q = Quartz();
+                n = craft.CraftInto(pockets.GetBestSuitedSlot(inv.OutputSlot).slot, null, 64);
+                Check("shift-click makes a stack and uses as many ingredients", n == Math.Min(64, stick.Collectible.MaxStackSize) && InPockets(stick) == n && Quartz() == q - n && grid[0].StackSize == 1,
+                    $"{InPockets(stick)} results for {q - Quartz()} ingredients, {grid[0].StackSize} in the grid");
+                Reset();
+                craft.TestRecipes[0] = new TestRecipe(World, quartz, 4, stick);
+                foreach (int start in new[] { 4, 6 })
+                {
+                    Fill(start);
+                    q = Quartz();
+                    n = craft.CraftInto(pockets.GetBestSuitedSlot(inv.OutputSlot).slot, null, 10);
+                    Check($"4 per craft, {start} in the slot: 10 crafts use 40 and the slot is full again", n == 10 && InPockets(stick) == 10 && Quartz() == q - 40 && grid[0].StackSize == start,
+                        $"{InPockets(stick)} results for {q - Quartz()} ingredients, {grid[0].StackSize} in the slot");
+                    Reset();
+                }
+
+                // a drive the player has no rights to (land claim) is not used for refilling
+                Fill(4);
+                var before = new[] { grid[0].Itemstack.Clone(), null, null, null, null, null, null, null, null };
+                grid[0].Itemstack.StackSize = 1;
+                q = Quartz();
+                craft.Refill(grid, before, _ => false);
+                Check("the grid isn't refilled from drives the player may not use", grid[0].StackSize == 1 && Quartz() == q, $"{grid[0].StackSize}");
+                Reset();
+
+                // a recipe that gives something back (an empty bucket...): it wants the first free slot too
+                craft.TestRecipes[0] = new TestRecipe(World, quartz, 1, stick) { Pockets = pockets, GivesBack = bone };
+                foreach (int crafts in new[] { 1, 5 })
+                {
+                    Fill(1);
+                    q = Quartz();
+                    n = craft.CraftInto(pockets.GetBestSuitedSlot(inv.OutputSlot).slot, null, crafts);
+                    Check($"{crafts} x a recipe that gives something back: every result and everything given back arrives",
+                        n == crafts && InPockets(stick) == crafts && InPockets(bone) == crafts && Quartz() == q - crafts, $"{InPockets(stick)} results, {InPockets(bone)} given back, {q - Quartz()} ingredients");
+                    Reset();
+                }
+            }
+            finally
+            {
+                craft.TestRecipes = null;
+                Reset();
+            }
+        }
+
+        /// <summary>The store slot (left-overs, chutes), land claims, and what other players get to see.</summary>
+        private void RunStoreSlotTest(StorageNetwork net, BlockEntityTerminal term, BlockEntityDrive drive)
+        {
+            ItemStack flint = Stack("game:flint");
+            ItemSlot store = term.TerminalInventory.DepositSlot;
+            long f0 = net.CountOf(World, flint);
+
+            // no room, then room again: nothing about the network changed, so only the tick can do it
+            ItemStack[] cells = { drive.Inventory[0].Itemstack, drive.Inventory[1].Itemstack };
+            drive.Inventory[0].Itemstack = drive.Inventory[1].Itemstack = null;
+            store.Itemstack = flint.Clone();
+            store.Itemstack.StackSize = 3;
+            store.MarkDirty();
+            term.Tick();
+            Check("without room the items wait in the store slot", store.StackSize == 3, $"{store.StackSize}");
+            drive.Inventory[0].Itemstack = cells[0];
+            drive.Inventory[1].Itemstack = cells[1];
+            drive.Inventory[0].MarkDirty();
+            term.Tick();
+            Check("they go in by themselves once there is room", store.Empty && net.CountOf(World, flint) == f0 + 3, $"{store.StackSize} left, {net.CountOf(World, flint) - f0} stored");
+
+            // a real hopper on top of the terminal, run by hand
+            Block hopper = World.GetBlock(new AssetLocation("game:hopper"));
+            BlockPos above = term.Pos.UpCopy();
+            if (hopper != null) World.BlockAccessor.SetBlock(hopper.Id, above);
+            if (World.BlockAccessor.GetBlockEntity(above) is Vintagestory.GameContent.BlockEntityItemFlow flow)
+            {
+                placed.Add(above);
+                flow.Inventory[0].Itemstack = flint.Clone();
+                flow.Inventory[0].Itemstack.StackSize = 5;
+                string error = null;
+                try { for (int i = 0; i < 200 && !flow.Inventory[0].Empty; i++) flow.MoveItem(0.2f); }
+                catch (Exception e) { error = e.GetType().Name; }
+                term.Tick();
+                Check("a hopper feeds the terminal without errors", error == null && flow.Inventory.Empty && store.Empty && net.CountOf(World, flint) == f0 + 8,
+                    $"{error ?? "no error"}, {flow.Inventory[0].StackSize} left, {net.CountOf(World, flint) - f0 - 3} of 5 stored");
+                flow.Inventory[0].Itemstack = null;
+                Clear(above);
+            }
+            else Info("no game:hopper: chutes not tested");
+
+            // land claims: a closed drive is not listed, not taken from and not filled
+            System.Func<BlockPos, bool> closed = p => !p.Equals(drive.Pos);
+            long f1 = net.CountOf(World, flint);
+            var stats = new StorageStats();
+            Check("a drive the player may not use isn't listed", net.ListContents(World, out stats, closed).Count == 0 && stats.Cells == 0 && net.CountOf(World, flint, closed) == 0, "listed");
+            Check("nothing can be taken from it", net.Extract(World, flint, 10, closed) == null && net.CountOf(World, flint) == f1, "taken");
+            Check("nothing can be put in it", net.Insert(World, flint, 10, closed) == 0 && net.CountOf(World, flint) == f1, "stored");
+            Check("a drive the player may use works as always", net.Insert(World, flint, 10, _ => true) == 10 && net.Extract(World, flint, 10, _ => true)?.StackSize == 10 && net.CountOf(World, flint) == f1, "refused");
+
+            // what others see: the numbers on the drive, and the slots when they open it
+            drive.SendUsage();
+            long used = 0;
+            foreach (ItemSlot s in drive.Inventory) used += CellContents.Read(s.Itemstack, World)?.UsedBytes ?? 0;
+            Check("the drive shows its bytes after the terminal was used", drive.Cells == 2 && drive.UsedBytes == used && used > 0 && drive.TotalBytes == 5 * 1024, $"{drive.Cells} cells, {drive.UsedBytes} of {drive.TotalBytes}, should be {used}");
+            var seen = new InventoryGeneric(BlockEntityDrive.SlotCount, "appliedstorageselftest", "2", sapi);
+            SlotSync.Read(seen, SlotSync.ToBytes(drive.Inventory));
+            long seenUsed = 0;
+            foreach (ItemSlot s in seen) seenUsed += CellContents.Read(s.Itemstack, World)?.UsedBytes ?? 0;
+            Check("a player who opens the drive is sent all its slots", seenUsed == used && seen.DirtySlots.Count == BlockEntityDrive.SlotCount, $"{seenUsed} of {used} bytes, {seen.DirtySlots.Count} slots redrawn");
         }
 
         private void RunChannelTests()

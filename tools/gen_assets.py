@@ -465,7 +465,7 @@ lang = {
     "status-online": "{0} item types, {1} items. {2} / {3} bytes used.",
     "status-offline": "This terminal has no channel: check the controller and cables.",
     "status-nonetwork": "This terminal is not connected to a network.",
-    "status-nocells": "No storage cells in the network's drives.",
+    "status-nocells": "There are no storage cells you can use on this network.",
     "handbook-guide-title": "Applied Storage",
 }
 for code, kb, _ in CELLS:
