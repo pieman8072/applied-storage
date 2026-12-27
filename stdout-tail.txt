@@ -1,0 +1,150 @@
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cell-types' translated
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cell-items' translated
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cable-channels' translated
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:info-cable-channels-nolimit' translated
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:blockhelp-open' translated
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lang 'appliedstorage:handbook-guide-text' translated
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS vanilla clear quartz exists for tests
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS empty 1k cell reads as empty
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 1k cell holds 8128 of one item ((1024 - 8) bytes x 8)
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 1k cell is then full
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS full cell has no room for a second kind
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS cell contents survive write/read
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS extract takes 128
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS after taking 128 there is room for 64 of a second kind
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS ItemStorageCell.HasContents sees a filled cell
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a filled cell can't be stored in the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS an empty cell can be stored in the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a cell takes 63 kinds of items
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the 64th kind is refused
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 64k cell bytes: 63 kinds x 512 + 8 items
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 63 kinds survive write/read
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS different attributes make a different kind
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS temperature does not make a different kind
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS spoilage state does not make a different kind
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS merging averages spoilage by count (10 x 1 + 0 x 3) / 4 = 2.5
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS fresh food put in with an old batch gets half its age (4 + 100 hours), not all its waiting time
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the same the other way round
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS food nobody has looked at yet counts as fresh
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS an item from a missing mod is not listed
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS but it is kept when the cell changes
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS and it takes up its room: 2 kinds x 8 + 13 items = 18 bytes
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS so the cell can't be filled past its size
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 1 ingot at 1000 degrees and 63 at 20 average to about 35.3
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 1 ingot at 20 degrees and 63 at 1000 average to about 984.7
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS count 999 shows as 999
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS count 12345 shows as 12.3k
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS count 2500000 shows as 2.5M
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS default channel mode
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS channel mode x3 (any case)
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS channel mode None = no limits
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS smart cable: 0 channels light nothing
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS smart cable: 3 channels light 3 strands
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS smart cable: 8 channels light all 8
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS dense smart cable: 1 channel lights 1 strand
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS dense smart cable: 9 channels light 3 strands
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS dense smart cable: 32 channels light all 8
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS X2 mode: 8 channels on a smart cable light 4
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lit strands only on connected arms
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS no arms, no strands
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] INFO Channel mode on this server: Default
+27.12.2026 06:59:23 [Server Notification] Starting server threads
+27.12.2026 06:59:23 [Server Event] Dedicated Server now running on Port 42420 and all ips!
+27.12.2026 06:59:23 [Server Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS cable between two devices connects east-west
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS dense cable connects east-west
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS lonely cable has no arms
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS placing a cable next to another connects both
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS cable with neighbours west, east and up
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the cable above connects down
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS network found from the controller
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS network has all 9 blocks
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS network has 1 controller, 1 drive, 2 terminals
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS all 3 devices have a channel
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS same network object from the far cable
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS drive block entity
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS terminal block entity
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS crafting terminal block entity
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS controller block entity
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS drive hears it is online
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS controller counts 3 channels
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS terminal with no cells: online, nothing stored
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS nothing can be stored without cells
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS drive slot refuses non-cells
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS drive slot takes cells
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS network stores 100 quartz
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS network spreads 20000 flint over two cells
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS contents list 2 kinds, merged across cells
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS stats count 2 cells, 5k bytes
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS extract 30 quartz
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS extract 15000 flint from two cells
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS terminal snapshot shows 2 kinds
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS snapshot survives the network packet
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS fingerprint changes when contents change
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS store slot empties into the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS shift-click goes to the store slot
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a filled cell is not shift-clicked into the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS crafting grid refills emptied slots from the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a slot that held 4 is refilled with 4
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS clear grid puts everything back
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS crafting output is empty with an empty grid
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS crafting output slot refuses items
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] INFO Recipe matching in the crafting terminal needs a real player (GridRecipe.Matches); check it in game.
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS taking a cell out removes its items from the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the cell keeps its items
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS putting it back restores them
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS taking the same food from several cells averages its age
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a full store slot is emptied when the network comes back
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS no unloaded chunks around the test network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a chunk loading elsewhere doesn't rebuild networks
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a chunk loading at a network's edge rebuilds it
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS removing the dense cable splits the network
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS without a controller 3 devices still work (ad-hoc)
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS controller now sees no devices
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS breaking a crafting terminal doesn't drop the result preview
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the grid shows the recipe's result
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS number keys don't hand out the result for free
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS number keys don't put anything in the result slot
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS one click makes one result from one ingredient
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a second click adds one to the cursor
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS with something else on the cursor nothing is made or used
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS with a full stack on the cursor nothing is made or used
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the result can't be crafted into the terminal's own slots
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS shift-click makes a stack and uses as many ingredients
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 4 per craft, 4 in the slot: 10 crafts use 40 and the slot is full again
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 4 per craft, 6 in the slot: 10 crafts use 40 and the slot is full again
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the grid isn't refilled from drives the player may not use
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 1 x a recipe that gives something back: every result and everything given back arrives
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 5 x a recipe that gives something back: every result and everything given back arrives
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS without room the items wait in the store slot
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS they go in by themselves once there is room
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a hopper feeds the terminal without errors
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a drive the player may not use isn't listed
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS nothing can be taken from it
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS nothing can be put in it
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a drive the player may use works as always
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the drive shows its bytes after the terminal was used
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS a player who opens the drive is sent all its slots
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 9 drives behind one normal cable: 8 get a channel
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the drive farthest away is the one left out
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS with dense cables all 9 get a channel
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS X2 mode: a normal cable carries 16
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS Infinite mode: everything online
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS no controller and 9 devices: nothing works
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS no controller and 8 devices: all work
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS no controller, X2 mode: 9 devices work
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS 33 drives on one controller side: 32 get a channel
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS placed smart cables have their block entity
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS smart cable next to the controller carries all 3 channels
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS next smart cable carries 2
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS last smart cable carries 1
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS smart cable keeps its block entity when its arms change
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS adding a drive raises the counts
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS the exchanged cable still reports
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS without a controller every smart cable shows all 4 channels
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS dense smart cable carrying 9 channels lights 3 strands
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] PASS Infinite mode: smart cable still counts channels, no limit shown
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] INFO Smart cable lights are drawn on the client (OnTesselation); check how they look in game.
+27.12.2026 06:59:23 [Server Notification] [appliedstorage] [selftest] DONE 220 passed, 0 failed (game 1.22.8)
+27.12.2026 06:59:27 [Server Notification] [vintagedoctor] Check-up after start-up: nothing wrong (53 ms to read the logs and folders).
+27.12.2026 06:59:33 [Server Warning] Server overloaded. A tick took 614ms to complete.
